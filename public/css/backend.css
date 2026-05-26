@@ -300,8 +300,8 @@ th {
 
 @font-face {
   font-family: 'Glyphicons Halflings';
-  src: url("~bootstrap-sass/assets/fonts/bootstrap/glyphicons-halflings-regular.eot");
-  src: url("~bootstrap-sass/assets/fonts/bootstrap/glyphicons-halflings-regular.eot?#iefix") format("embedded-opentype"), url("~bootstrap-sass/assets/fonts/bootstrap/glyphicons-halflings-regular.woff2") format("woff2"), url("~bootstrap-sass/assets/fonts/bootstrap/glyphicons-halflings-regular.woff") format("woff"), url("~bootstrap-sass/assets/fonts/bootstrap/glyphicons-halflings-regular.ttf") format("truetype"), url("~bootstrap-sass/assets/fonts/bootstrap/glyphicons-halflings-regular.svg#glyphicons_halflingsregular") format("svg");
+  src: url("/public/fonts/vendor/bootstrap-sass/bootstrap/glyphicons-halflings-regular.eot");
+  src: url("/public/fonts/vendor/bootstrap-sass/bootstrap/glyphicons-halflings-regular.eot?#iefix") format("embedded-opentype"), url("/public/fonts/vendor/bootstrap-sass/bootstrap/glyphicons-halflings-regular.woff2") format("woff2"), url("~bootstrap-sass/assets/fonts/bootstrap/glyphicons-halflings-regular.woff") format("woff"), url("~bootstrap-sass/assets/fonts/bootstrap/glyphicons-halflings-regular.ttf") format("truetype"), url("~bootstrap-sass/assets/fonts/bootstrap/glyphicons-halflings-regular.svg#glyphicons_halflingsregular") format("svg");
 }
 
 .glyphicon {
@@ -11705,7 +11705,7 @@ a:focus {
 }
 
 .sidebar-menu > li > a {
-  padding: 12px 5px 12px 15px;
+  padding: 9px 5px 9px 15px;
   display: block;
 }
 
@@ -19539,6 +19539,18 @@ body.stop-scrolling {
 
 #dashboard .all-panels-row .panel-darkturquoise a:hover {
   color: #03989a;
+}
+
+@media (min-width: 768px) and (max-width: 1100px)  {
+
+    #edit-add-pages .form-horizontal, #edit-add-pages .form-horizontal input, #create-edit-blog, #create-edit-blog input {
+        max-width: 870px;
+        width: 100%;
+    }   .container {
+    max-width: 750px !important;
+    width:100% !important;
+}
+
 }
 
 /*end*/

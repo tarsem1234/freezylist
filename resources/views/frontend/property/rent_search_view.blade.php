@@ -1,11 +1,11 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Rent Search Map-List View'))
 @section('after-styles')
-{{ Html::style(mix('css/sale-rent-search.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/sale-rent-search.css')) }}" media="all">
 @endsection
 @section('content') 
 <div class="rent-listings">
-    {{ Form::open(['route' => 'frontend.searchedRent', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
+    {{ html()->form('GET', route('frontend.searchedRent'))->class('form-horizontal')->id('searchAction')->open() }}
     <div class="search-property-row">
         <div class="container nested-div">
             <div class="row bg-white">
@@ -97,7 +97,6 @@
                         <label>Advanced Filters (Optional)</label>
                     </div>
                     <div class="col-sm-12 col-xs-12 nested-div">
-                       
                         <div class="col-lg-2 col-md-3 col-sm-4 formItem less-filter">
                             <div class="formField">
                                 <select class="form-control" name="beds" id="beds">
@@ -187,7 +186,7 @@
                                         <option value="60000">$60000</option>
                                         <option value="70000">$70000</option>
                                         <option value="80000">$80000</option>
-                                        <option value="90000">$90000</option>
+                                        <option value="90000">$90000+</option>
                                     </select>
                                 </div>
                             </div>
@@ -200,30 +199,30 @@
                             </div>
                             <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6 formItem less-filter">
                                 <div class="formField">
-                                    <select name="acreagefrom" id="acreagefrom" class="form-control">
+                                     <select name="acreagefrom" id="acreagefrom" class="form-control">
                                         <option value selected ="selected">Min Acreage</option>
-                                        <option value="10000">0</option>
-                                        <option value="20000">1</option>
-                                        <option value="30000">2</option>
-                                        <option value="40000">3</option>
-                                        <option value="50000">5</option>
-                                        <option value="60000">10</option>
-                                        <option value="70000">20</option>
-                                        <option value="80000">30</option>
-                                        <option value="80000">40</option>
-                                        <option value="80000">50</option>
-                                        <option value="80000">75</option>
-                                        <option value="80000">100</option>
-                                        <option value="80000">150</option>
-                                        <option value="80000">200</option>
-                                        <option value="80000">300</option>
-                                        <option value="80000">400</option>
-                                        <option value="80000">500</option>
-                                        <option value="80000">600</option>
-                                        <option value="80000">700</option>
-                                        <option value="80000">800</option>
-                                        <option value="80000">900</option>
-                                        <option value="80000">1000</option>
+                                        <option value="0">0</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="5">5</option>
+                                        <option value="10">10</option>
+                                        <option value="20">20</option>
+                                        <option value="30">30</option>
+                                        <option value="40">40</option>
+                                        <option value="50">50</option>
+                                        <option value="75">75</option>
+                                        <option value="100">100</option>
+                                        <option value="150">150</option>
+                                        <option value="200">200</option>
+                                        <option value="300">300</option>
+                                        <option value="400">400</option>
+                                        <option value="500">500</option>
+                                        <option value="600">600</option>
+                                        <option value="700">700</option>
+                                        <option value="800">800</option>
+                                        <option value="900">900</option>
+                                        <option value="1000">1000</option>
                                     </select>
                                 </div>
                             </div>
@@ -231,27 +230,27 @@
                                 <div class="formField">
                                     <select name="acreageto" id="acreageto" class="form-control">
                                         <option value selected ="selected">Max Acreage</option>
-                                        <option value="20000">1</option>
-                                        <option value="30000">2</option>
-                                        <option value="40000">3</option>
-                                        <option value="50000">5</option>
-                                        <option value="60000">10</option>
-                                        <option value="70000">20</option>
-                                        <option value="80000">30</option>
-                                        <option value="80000">40</option>
-                                        <option value="80000">50</option>
-                                        <option value="80000">75</option>
-                                        <option value="80000">100</option>
-                                        <option value="80000">150</option>
-                                        <option value="80000">200</option>
-                                        <option value="80000">300</option>
-                                        <option value="80000">400</option>
-                                        <option value="80000">500</option>
-                                        <option value="80000">600</option>
-                                        <option value="80000">700</option>
-                                        <option value="80000">800</option>
-                                        <option value="80000">900</option>
-                                        <option value="80000">1000</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="5">5</option>
+                                        <option value="10">10</option>
+                                        <option value="20">20</option>
+                                        <option value="30">30</option>
+                                        <option value="40">40</option>
+                                        <option value="50">50</option>
+                                        <option value="75">75</option>
+                                        <option value="100">100</option>
+                                        <option value="150">150</option>
+                                        <option value="200">200</option>
+                                        <option value="300">300</option>
+                                        <option value="400">400</option>
+                                        <option value="500">500</option>
+                                        <option value="600">600</option>
+                                        <option value="700">700</option>
+                                        <option value="800">800</option>
+                                        <option value="900">900</option>
+                                        <option value="1000">1000</option>
                                     </select>
                                 </div>
                             </div>
@@ -296,10 +295,10 @@
                                 <div class="form-content formField">
                                     <select class="form-control" name="lease" id="lease">
                                         <option value selected ="selected">Lease Terms</option>
-                                        <option value="Month To Month">Month-To-Month</option>
-                                        <option value="Less than 6 Months"> &lt; 6 Months  </option>
-                                        <option value="6 to 12 Months"> 6-12 Month</option>
-                                        <option value="More than 1 Year"> &gt; 1 Year  </option>
+                                        <option value="Month-To-Month">Month-To-Month</option>
+                                        <option value="6 Months"> &lt; 6 Months  </option>
+                                        <option value="6 - 12 Months"> 6-12 Month</option>
+                                        <option value="1 Year"> &gt; 1 Year  </option>
                                     </select>
                                 </div>
                             </div>
@@ -335,7 +334,7 @@
             </div>
         </div>
     </div>
-    {{ Form::close() }}
+    {{ html()->form()->close() }}
 </div>
 
 @if(isset($search) )
@@ -473,7 +472,7 @@
                                         <p>For Rent</p>
                                     </div>
                                     <div class="col-lg-6 col-md-12 col-sm-12 col-xs-6 list-price">
-                                        <p>&nbsp;<span>${{$srch->price??"NA"}}</span></p>
+                                        <p><span class="money">${{$srch->price??"NA"}}</span></p>
                                     </div>
                                 </div>
                             </div>
@@ -543,10 +542,10 @@
 @endif
 @endsection
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>"></script>
-<script src="https://cdn.rawgit.com/googlemaps/v3-utility-library/master/infobox/src/infobox.js" type="text/javascript"></script>
-<script src="https://googlemaps.github.io/js-marker-clusterer/examples/data.json"></script>
-<script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= config('settings.google_map_api_key') ?>"></script>
+<!--<script src="https://googlemaps.github.io/js-marker-clusterer/examples/data.json"></script>-->
+<script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js"></script>
+
 <script>
 $(document).ready(function () {
     
@@ -674,23 +673,31 @@ $(document).ready(function () {
             });
         });
         
-        var infobox = new InfoBox({
-            disableAutoPan: false,
-            maxWidth: 202,
-            pixelOffset: new google.maps.Size(-101, -285),
-            zIndex: null,
+//        var infobox = new InfoBox({
+//            disableAutoPan: false,
+//            maxWidth: 202,
+//            pixelOffset: new google.maps.Size(-101, -285),
+//            zIndex: null,
+//            boxStyle: {
+//                opacity: 1,
+//                width: "202px",
+//                height: "245px"
+//            },
+//            closeBoxMargin: "28px 26px 0px 0px",
+//            closeBoxURL: "",
+//            infoBoxClearance: new google.maps.Size(1, 1),
+//            pane: "floatPane",
+//            enableEventPropagation: false
+//        });
+	  var infobox = new google.maps.InfoWindow({
+            maxWidth: 250,
             boxStyle: {
                 opacity: 1,
                 width: "202px",
                 height: "245px"
             },
-            closeBoxMargin: "28px 26px 0px 0px",
-            closeBoxURL: "",
-            infoBoxClearance: new google.maps.Size(1, 1),
-            pane: "floatPane",
             enableEventPropagation: false
         });
-
         var markerArray = [];
         var infoBoxes = [];
         
@@ -720,7 +727,7 @@ $(document).ready(function () {
                         '</ul>' +
                         '<div class="clearfix"></div>' +
                         '<div class="infoButtons btns-green-blue">' +
-                        '<a class="btn btn-sm closeInfo btn-blue" onclick="hideInfoBox({{$srch->id}})">Close</a>' +
+//                        '<a class="btn btn-sm closeInfo btn-blue" onclick="hideInfoBox({{$srch->id}})">Close</a>' +
                         '<a href="{{ route('frontend.propertyDetails',$srch->id)  }}" class="btn btn-sm btn-green viewInfo">View</a>' +
                         '</div>' +
                         '</div>';
@@ -748,7 +755,7 @@ $(document).ready(function () {
         
         markerClusterer = new MarkerClusterer(map, markerArray, {
             maxZoom: 12,
-            imagePath: 'https://googlemaps.github.io/js-marker-clusterer/images/m'
+            imagePath: 'https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/m'
         });
         
         $('.images').hover(
@@ -798,8 +805,8 @@ $(document).ready(function () {
         $('.' + $this.attr('data-show')).hide().siblings().show();
     });
     <?php if(isset($search)){ ?>
-       $('.btn-more-filters').hide();
-       $('.btn-less-filters, .less-filter').show();
+    //    $('.btn-more-filters').hide();
+    //    $('.btn-less-filters, .less-filter').show();
     <?php } ?>
     $(".btn-less-filters").click(function () {
         $(".less-filter").hide();
@@ -937,6 +944,14 @@ function hideInfoBox(id){
     $('#infobox-'+id).parent('.infoBox').hide();
 }
  $('.money').mask('000,000,000,000,000', {reverse: true});
+ $('#pricefrom').change(function(){
+ var value = $(this).val();
+    $("#priceto option").each(function (index,val) {
+            if (this.value <= value) {
+                this.disabled = true;
+            }
+      })
+})
 </script>
 
 @endsection

@@ -10,16 +10,18 @@ use App\Models\Access\User\User;
 class UserSessionRepository
 {
     /**
-     * @param User $user
-     *
      * @return mixed
      */
     public function clearSessionExceptCurrent(User $user)
     {
         if (config('session.driver') == 'database') {
             return $user->sessions()
-                ->where('id', '<>', session()->getId())
+                ->where('user_id', $user->id)
+                ->where('user_id', '<>', session()->getId())
                 ->delete();
+            // return $user->sessions()
+            //     ->where('id', '<>', session()->getId())
+            //     ->delete();
         }
 
         // If session driver not database, do nothing

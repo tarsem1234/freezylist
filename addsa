@@ -1,0 +1,35 @@
+*   [33m55167965[m[33m ([m[1;31morigin/master[m[33m)[m Merge pull request #12 from tarsem1234/main
+[31m|[m[32m\[m  
+[31m|[m *   [33m32a0a142[m[33m ([m[1;31morigin/main[m[33m)[m Merge pull request #11 from tarsem1234/shift-136765
+[31m|[m [33m|[m[34m\[m  
+[31m|[m [33m|[m * [33mdafcc786[m[33m ([m[1;31morigin/shift-136765[m[33m)[m Shift cleanup
+[31m|[m [33m|[m * [33ma2334660[m Remove redundant typing from DocBlocks
+[31m|[m [33m|[m * [33m631204b3[m Add PHP type hints
+[31m|[m [33m|[m * [33m1ce194c7[m Convert validation rules to array syntax
+[31m|[m [33m|[m * [33me3c39e34[m Convert controller validation to Form Requests
+[31m|[m [33m|[m * [33mc359fe50[m Global Facades
+[31m|[m [33m|[m * [33m6d394839[m Apply Laravel coding style
+[31m|[m [33m|[m[33m/[m  
+[31m|[m *   [33m0da540e6[m Merge pull request #9 from tarsem1234/master
+[31m|[m [35m|[m[31m\[m  
+[31m|[m [35m|[m[31m/[m  
+[31m|[m[31m/[m[35m|[m   
+* [35m|[m [33me3e7523c[m local changes
+* [35m|[m [33mc6b34100[m Merge pull request #7 from tarsem1234/main
+[1;31m|[m[35m\[m[35m|[m 
+[1;31m|[m [35m|[m *   [33m68ac639f[m[33m ([m[1;31morigin/mains[m[33m)[m Merge pull request #8 from tarsem1234/main
+[1;31m|[m [35m|[m [1;33m|[m[35m\[m  
+[1;31m|[m [35m|[m [1;33m|[m[35m/[m  
+[1;31m|[m [35m|[m[35m/[m[1;33m|[m   
+[1;31m|[m * [1;33m|[m   [33mbe8e4ba0[m Merge pull request #6 from tarsem1234/master
+[1;31m|[m [1;35m|[m[1;31m\[m [1;33m\[m  
+[1;31m|[m [1;35m|[m[1;31m/[m [1;33m/[m  
+[1;31m|[m[1;31m/[m[1;35m|[m [1;33m|[m   
+* [1;35m|[m [1;33m|[m [33m9ddffd31[m Merge pull request #5 from tarsem1234/main
+[31m|[m[1;35m\[m[1;35m|[m [1;33m|[m 
+[31m|[m * [1;33m|[m [33m16191442[m Update auth.json
+[31m|[m * [1;33m|[m [33ma11ed083[m Create auth.json
+[31m|[m * [1;33m|[m   [33ma9b4f332[m Merge pull request #4 from tarsem1234/shift-136599
+[31m|[m [33m|[m[34m\[m [1;33m\[m  
+[31m|[m [33m|[m * [1;33m|[m [33m6c4beab2[m[33m ([m[1;31morigin/shift-136599[m[33m)[m Shift cleanup
+[31m|[m [33m|[m * [1;33m|[m [33m7b1b7c84[m Remove `createApplication` method

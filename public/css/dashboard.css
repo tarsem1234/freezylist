@@ -104,7 +104,6 @@ body {
 
 .contact-page .contact-button {
   margin: 50px auto;
-  text-align: center;
   border-radius: 20px  !important;
   border: 1px solid #25bbe2;
   background: #25bbe2;
@@ -113,7 +112,7 @@ body {
   display: block;
   font-size: 14px;
   font-weight: 400;
-  padding: 8px 27px  !important;
+  padding: 10px 46px  !important;
   color: #fff;
 }
 
@@ -2058,6 +2057,7 @@ td.active {
 /***************************   offers-page  ****************************/
 .offers-page {
   margin-top: 40px;
+  margin-bottom: 20px;
 }
 
 .offers-page .details_text {
@@ -2069,7 +2069,7 @@ td.active {
   width: 100%;
   display: inline-block;
   text-align: right;
-  margin: 40px 0px 60px;
+  margin: 40px 0px 30px;
 }
 
 .offers-page .bottom_btns .accept-modal .accept-modal-text {
@@ -2513,14 +2513,27 @@ td.active {
 
 .learning-center #learning-points .current-std {
   color: #F57925;
-  font-size: 12px;
+  font-size: 16px;
 }
 
 .learning-center #learning-points .next-level {
   color: #659BD7;
-  font-size: 12px;
+  font-size: 16px;
 }
-
+.dashboard-page .right-dashboard-div-text .m-bottom1 {
+    font-size: 15px !important;
+    text-align: center;
+    color: #91c815;
+}
+.learning-center .learning-topics .l-topic-btns .weekly_bonus_button {
+    background: #91c815;
+    border: 1px solid #91c815;
+}
+.learning-center .learning-topics .l-topic-btns .weekly_bonus_button:hover {
+    color: #91c815 !important;
+    background: transparent;
+    border: 1px solid #91c815 !important;
+}
 .learning-center .description ul {
   list-style-image: url("/storage/site-images/tick.png");
 }

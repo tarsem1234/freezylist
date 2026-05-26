@@ -7,27 +7,22 @@ use Illuminate\Validation\Rule;
 
 class SellerQuestionnaireRequest extends Request
 {
-
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize()
+    public function authorize(): bool
     {
         return true;
     }
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
-    public function rules()
+    public function rules(): array
     {
         $yesNoCount = [1, 2];
         $rules = [
-//            'household_items' => 'required',
+            //            'household_items' => 'required',
             'houseowners_associations' => [
                 'required',
                 Rule::in($yesNoCount),
@@ -78,9 +73,8 @@ class SellerQuestionnaireRequest extends Request
         return $rules;
     }
 
-    public function messages()
+    public function messages(): array
     {
         return [];
     }
-
 }

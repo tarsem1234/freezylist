@@ -1,7 +1,7 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Sd Summary Key Terms For Seller'))
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/dashboard.css')) }}" media="all">
 @endsection
 @section('content')
 <div class="offers-page summary">
@@ -12,7 +12,7 @@
                             $buyersArray = [];
                             $sellersArray = [];
                             foreach ($offer->signatures as $sign) {
-                                if(in_array($sign['type'],array(1,3))){
+                                if(in_array($sign['type'],[1,3])){
                                     $buyersArray[] = $sign['fullname'];
                                 }
                                 else{

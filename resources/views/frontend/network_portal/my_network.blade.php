@@ -1,7 +1,7 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Associates'))
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/dashboard.css')) }}" media="all">
 
 <style>
     #myassociates{ font-weight: bold;color: #000;}
@@ -22,7 +22,22 @@
                         <h4>My Associates</h4>
                         <div class="row">  
                             <?php if ($allAssociates->count()) { ?>
-                                @foreach($allAssociates as $associate) 
+                               @foreach($allAssociates as $associate) 
+                          
+                                @php
+                                if(!empty($associate->request_from_user))
+                                {
+                                   $Checkvalue = $associate->request_from_user;
+                                }   
+                                elseif(!empty($associate->request_to_user))
+                                {
+                                   $Checkvalue = $associate->request_to_user;
+                                 }
+                                else
+                                {
+                                  $Checkvalue ='';
+                                }
+                                @endphp
                                 <div class="col-md-6 col-sm-12">
                                     <div class="profile-sidebar">
                                         <div class="cross-div"><span type="button" class="cross" data-toggle="modal" data-target="#myModal-{{$associate->id}}"><i class="fa fa-times-circle"></i></span></div>
@@ -32,7 +47,7 @@
                                                 <!-- Modal content-->
                                                 <div class="modal-content text-center">
                                                     <div class="modal-body">
-                                                        <p>Are you sure you want to remove this user from your network list?</p>
+                                                        <p>Are you sure you want to remove this user from your network?</p>
                                                     </div>
                                                     <div class="text-center btns-green-blue small-buttons">
                                                         <a href="{{ route('frontend.delete.connection',$associate->id) }}" class="btn btn-green">Confirm</a>
@@ -43,8 +58,9 @@
                                         </div>
                                         <!-- SIDEBAR USERPIC -->
                                         <div class="profile-userpic">
-                                            @if($associate->associate->image)
-                                            <img src="{{asset("storage/profile_images/".$associate->associate->id.'/'.$associate->associate->image)}}" style="height: 100%;" class="img-responsive" alt="profile photo">
+                                          
+                                            @if(!empty($Checkvalue->image))
+                                            <img src="{{asset("storage/profile_images/".$Checkvalue->id.'/'.$Checkvalue->image)}}" style="height: 100%;" class="img-responsive" alt="profile photo">
                                             @else
                                             <img src="{{asset('storage/site-images/no_image_available.jpg')}}" style="height: 100%;" class="img-responsive" alt="profile photo">
                                             @endif
@@ -53,17 +69,18 @@
                                             <ul class="nav">
                                                 <li>
                                                     <i class="fa fa-envelope-o pull-left" aria-hidden="true"></i>
-                                                    <p>{{getFullName($associate->associate)}}</p>
+                                                   
+                                                    <p>{{getFullName($Checkvalue)}}</p>
                                                 </li>
 
                                                 <li>
                                                     <i class="fa fa-user"></i>
                                                     <p>
-                                                        @if($associate->associate->user_profile)
-                                                        User
+                                                        @if($Checkvalue->user_profile)
+                                                        Member
                                                         @endif
-                                                        @if($associate->associate->business_profile)
-                                                        Business
+                                                        @if($Checkvalue->business_profile)
+                                                        Pro Services
                                                         @endif
                                                     </p>
                                                 </li>
@@ -71,8 +88,8 @@
                                         </div>
                                         <!-- END MENU -->
                                         <div class="btns-green-blue text-center row">
-                                            <a href="{{ route('frontend.messages.conversation',encrypt($associate->associate->id)) }}" type="button" class="btn btn-green">Message</a>
-                                            <a href="{{ route('frontend.network.userDetails',$associate->associate->id) }}" type="button" class="btn btn-blue" style="margin-right: 15px;">Details</a>
+                                            <a href="{{ route('frontend.messages.conversation',encrypt($Checkvalue->id)) }}" type="button" class="btn btn-green">Message</a>
+                                            <a href="{{ route('frontend.network.userDetails',$Checkvalue->id) }}" type="button" class="btn btn-blue" style="margin-right: 15px;">Details</a>
                                         </div>
                                     </div><!--profile-sidebar-->
 

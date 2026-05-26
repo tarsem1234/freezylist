@@ -56,7 +56,7 @@
                         <input class="form-control" id="sd-buyer-ip-{{ $offer->sender_id+7 }}" readonly="readonly" value="{{ $matchedBuyerSignature->ip??"" }}">
                     </div>
                     <?php
-                    if (isset($offer->buyerQuestionnaire->partners) && count($offer->buyerQuestionnaire->partners) > 0) {
+                    if (!empty($offer->buyerQuestionnaire->partners)) {
                         $allPartners = explode(',', $offer->buyerQuestionnaire->partners);
                         foreach ($allPartners as $partner) {
                             $partnerProfile = getPartnerProfile($partner);
@@ -176,7 +176,7 @@
 
     
     <?php
-    if (isset($offer->sellerQuestionnaire->partners) && count($offer->sellerQuestionnaire->partners) > 0) {
+    if (!empty($offer->sellerQuestionnaire->partners)) {
         $allPartners = explode(',', $offer->sellerQuestionnaire->partners);
         foreach ($allPartners as $sellerPartner) {
             $sellerPartnerProfile = getPartnerProfile($sellerPartner);

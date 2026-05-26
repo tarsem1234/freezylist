@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Backend\Access\Role;
 
 use App\Http\Controllers\Controller;
-use Yajra\Datatables\Facades\Datatables;
 use App\Repositories\Backend\Access\Role\RoleRepository;
-use App\Http\Requests\Backend\Access\Role\ManageRoleRequest;
+use Yajra\DataTables\Facades\DataTables;
 
 /**
  * Class RoleTableController.
@@ -17,22 +16,18 @@ class RoleTableController extends Controller
      */
     protected $roles;
 
-    /**
-     * @param RoleRepository $roles
-     */
     public function __construct(RoleRepository $roles)
     {
         $this->roles = $roles;
     }
 
     /**
-     * @param ManageRoleRequest $request
-     *
      * @return mixed
      */
-    public function __invoke(ManageRoleRequest $request)
+    public function __invoke()
     {
-        return Datatables::of($this->roles->getForDataTable())
+        // dd($this->roles->getForDataTable());
+        return DataTables::of($this->roles->getForDataTable())
             ->escapeColumns(['name', 'sort'])
             ->addColumn('permissions', function ($role) {
                 if ($role->all) {

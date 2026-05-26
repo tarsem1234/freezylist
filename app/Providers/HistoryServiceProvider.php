@@ -2,10 +2,10 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-use App\Repositories\Backend\History\HistoryContract;
 use App\Repositories\Backend\History\EloquentHistoryRepository;
 use App\Repositories\Backend\History\Facades\History as HistoryFacade;
+use App\Repositories\Backend\History\HistoryContract;
+use Illuminate\Support\ServiceProvider;
 
 /**
  * Class HistoryServiceProvider.
@@ -14,10 +14,8 @@ class HistoryServiceProvider extends ServiceProvider
 {
     /**
      * Register the service provider.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
         $this->app->bind(HistoryContract::class, EloquentHistoryRepository::class);
         $this->app->bind('history', HistoryContract::class);

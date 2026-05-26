@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section('title', app_name() . ' | User Details')
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/dashboard.css')) }}" media="all">
 @endsection 
 @section('content')
 <div class="dashboard-page profile-view">
@@ -14,10 +14,10 @@
                         <div class="profile-sidebar">
                             <?php // dd($user->toArray()); ?>                                                        
                             @if($user->user_profile)
-                            <h4>User Profile</h4>
+                            <h4>Member Profile</h4>
                             @endif
                             @if($user->business_profile)
-                            <h4>Business Profile</h4>
+                            <h4>Pro Services Profile</h4>
                             @endif
                             <div class="profile-usertitle">
                                 <div class="profile-usertitle-name">
@@ -32,8 +32,8 @@
                             </div>
                             <!-- SIDEBAR USERPIC -->
                             <div class="profile-userpic">
-                                <img src="user.jpg" class="img-responsive img-circle" alt="">
-                                @if($user->image)
+                          
+                                @if(!empty($user->image))
                                 <img src="{{ asset('storage/profile_images/'.$user->id.'/'. $user->image) }}" style="height: 100%;" class='img-responsive'alt="profile photo" class="preview">
                                 @else
                                 <img src="{{ asset('storage/site-images/no_image_available.jpg' )}}" style="height: 100%;" class='img-responsive' alt="profile photo" class="preview">
@@ -142,7 +142,7 @@
                                         </p>
                                     </li>
                                     <li>
-                                        <p><span class="heading-head">Member Since:</span> {{date("d F Y", strtotime($user->created_at))}}</p>
+                                        <p><span class="heading-head">City, State:</span> {{$user->city}}, <?php echo findState($user->state_id); ?></p>
                                     </li>
                                     <li>
                                         <?php
@@ -153,7 +153,7 @@
                                             }
                                         }
                                         ?>
-                                        <p><span class="heading-head">Account Standing:</span>  {{$points}}</p>
+                                        <p><span class="heading-head">Account Ranking:</span>  {{$points}} Points</p>
                                     </li>
                                     <li>
                                         <p><span class="heading-head">Total Connections:</span> Total Connections: 0</p>
@@ -167,8 +167,8 @@
                                 <?php if ($network) {
                                     if ($network->status != config('constant.inverse_network_request.pending')) {
                                         ?>
-                                        <a type="button"class="button btn btn-blue">Friend</a>
-                                        <a href="{{ route('frontend.messages.conversation',encrypt($user->id)) }}" type="button" class="button btn btn-green m-left">Send Message</a>
+                                        <a type="button"class="button btn btn-blue">Associated</a>
+                                        <a href="{{ route('frontend.messages.conversation',encrypt($user->id)) }}" type="button" class="button btn btn-green m-left">Contact User</a>
                                     <?php } elseif($network->to_user_id == Auth::id() && $network->status == config('constant.inverse_network_request.pending')){ ?>
                                         <a href="{{ route('frontend.accept.request',$user->id) }}" type="button" class="button btn btn-blue m-left">Accept Request</a>
                                         <a href="{{ route('frontend.reject.request',$user->id) }}" type="button" class="button btn btn-green m-left">Reject Request</a>
@@ -178,7 +178,7 @@
                                 <?php } else { ?>
                                     <a href="{{route('frontend.request.sent',$user->id)}}" type="button"class="button btn btn-green m-left">Add to My Network</a>
                                 <?php } ?>
-                                <a href="{{ URL::previous() }}" type="button" class="button btn btn-blue">back</a>
+                                <a href="{{ URL::previous() }}" type="button" class="button btn btn-blue">Back</a>
 
                             </div>
                         </div><!--profile-sidebar-->
@@ -191,7 +191,7 @@
 </div><!--dashboard-->
 @endsection
 @section('after-scripts')
-{{HTML::script('js/starr.min.js')}}
+<script src="{{ asset('js/starr.min.js') }}"></script>
 @if(isset($user->business_profile))
 <script>
     new Vue({
@@ -201,7 +201,7 @@
             rating: {review: '{{$userRating->review ?? ""}}', rating: '{{$userRating->rating ?? 0}}'},
             overAllRating: "{{$user->rating}}",
             reviewTextInvalid: false,
-            userRating: <?= json_encode($userRating ?? [], JSON_FORCE_OBJECT) ?>,
+            userRating: @json($userRating ?? [], JSON_FORCE_OBJECT),
         },
         methods: {
             resetToDefault() {

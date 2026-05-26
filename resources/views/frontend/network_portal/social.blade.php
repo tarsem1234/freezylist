@@ -1,7 +1,7 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Network-Portal'))
 @section('after-styles') 
-{{ Html::style(mix('css/forum.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/forum.css')) }}" media="all">
 @endsection 
 @section('content') 
 <div class="contact-page body-color search network-portal social-network-forum">
@@ -26,7 +26,7 @@
                     </div>
                     <h2>WELCOME TO YOUR FREEZYLIST SOCIAL NETWORK</h2>
                     <p class="m-zero mr-top"> Real estate decisions often correlate lifestyle preferences with the economics of local communities and surrounding amenities.
-                        Use this network to <span class="blue-text">interact</span> with prospective new neighbors and <span class="blue-text">connect</span> with experienced <span class="blue-text">Freezylist members.</span> 
+                        Use this network to <span class="blue-text">interact</span> with local residents and <span class="blue-text">connect</span> with experienced <span class="blue-text">Freezylist members.</span> 
                     </p> 
                     <div class="container location  forum-page">
                         <div class="col-md-12">
@@ -35,7 +35,7 @@
                                     <div class="icon-text">
                                         <div class="icon-one">
                                         </div>
-                                        <h5>Find Local Neighbors </h5> 
+                                        <h5>Search Local Residents </h5> 
                                     </div>
                                 </div>
                             </div>
@@ -59,8 +59,11 @@
                             </div>
                         </div>
                     </div>
+                    
+                    <hr style="border: 4px solid gray;" />
+                    
                     <div class="form-list">
-                        {{ Form::open(['route' => 'frontend.searched.socialNetwork', 'method'=>'get', 'class' => 'form-horizontal']) }}
+                        {{ html()->form('GET', route('frontend.searched.socialNetwork'))->class('form-horizontal')->open() }}
                         <div class="row">
                             
                             <div class="col-md-3 col-sm-3 col-xs-12">
@@ -79,14 +82,14 @@
                             
                             <div class="col-md-3 col-sm-3 col-xs-12">
                                 <div class="formField">
-                                    <label>Name</label>
+                                    <label>Search by Name (Optional)</label>
                                     <input type="text" class="form-control" name="name" id="name-zip" value="{{$request->name??""}}" placeholder="Name ">
                                 </div>
                             </div>
                             
                             <div class="col-md-3 col-sm-3 col-xs-12">
                                 <div class="formField">
-                                    <label>Zip Code</label>
+                                    <label>Search by Zip Code</label>
                                     <select class="form-control" name="zip" value="" id="zip-code" >
                                         <option value="" selected="selected">Select Zip Code</option>
                                     </select>
@@ -98,9 +101,9 @@
                             
                             <div class="col-md-3 col-sm-3 col-xs-12">
                                 <div class="select formField">
-                                    <label>Radius of search</label>
+                                    <label>Zip Code Search Area</label>
                                     <select id="radius" name="radius" class="form-control orderby">
-                                        <option value="" >Miles of zip</option>
+                                        <option value="" >Miles from Center of Zip</option>
                                         <option value="10">10 Miles</option>
                                         <option value="25">25 Miles</option>
                                         <option value="50">50 Miles</option>
@@ -111,7 +114,7 @@
                             
                             <div class="col-md-3 col-sm-3 col-xs-12" id="limit">
                                 <div class="select formField">
-                                    <label>Results per page</label>
+                                    <label>Results Displayed Per Page</label>
                                     <select class="form-control orderby" name="limit" id="page-limit">
                                         <option value="10">10</option>
                                         <option value="25">25</option>
@@ -128,7 +131,7 @@
                             </div>
                             
                         </div>
-                        {{ Form::close() }}
+                        {{ html()->form()->close() }}
                     </div>
 
                 </div><!-- col-md-12 -->
@@ -136,6 +139,7 @@
         </div>
         </div>
 </div>
+
 <?php if (isset($search) && count($search)>0) { ?>
     <div class="network network-search-div">  
         <div class="container">
@@ -194,7 +198,7 @@
 <?php } ?>
 @endsection
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>" type="text/javascript"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= config('settings.google_map_api_key') ?>" type="text/javascript"></script>
 <script>
     $(document).ready(function () {
         $('form').validate({

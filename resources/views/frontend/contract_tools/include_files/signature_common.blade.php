@@ -122,8 +122,8 @@
                     </div>
                     @endif
                     <?php
-//                    dd($offer->buyerQuestionnaire->partners);
-                    if (isset($offer->buyerQuestionnaire->partners) && count($offer->buyerQuestionnaire->partners) > 0) {
+                     //dd($offer->buyerQuestionnaire);
+                    if (!empty($offer->buyerQuestionnaire->partners)) {
                         $allPartners = explode(',', $offer->buyerQuestionnaire->partners);
                         foreach ($allPartners as $partner) {
                             $partnerProfile = getOfferPartnerProfile($partner,$offer->id);
@@ -258,7 +258,7 @@
 
 
     <?php
-    if (isset($offer->sellerQuestionnaire->partners) && count($offer->sellerQuestionnaire->partners) > 0) {
+    if (!empty($offer->sellerQuestionnaire->partners)) {
         $allPartners = explode(',', $offer->sellerQuestionnaire->partners);
         foreach ($allPartners as $sellerPartner) {
             $sellerPartnerProfile = getOfferPartnerProfile($sellerPartner,$offer->id);

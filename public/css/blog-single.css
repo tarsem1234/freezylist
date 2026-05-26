@@ -104,7 +104,6 @@ body {
 
 .contact-page .contact-button {
   margin: 50px auto;
-  text-align: center;
   border-radius: 20px  !important;
   border: 1px solid #25bbe2;
   background: #25bbe2;
@@ -113,7 +112,7 @@ body {
   display: block;
   font-size: 14px;
   font-weight: 400;
-  padding: 8px 27px  !important;
+  padding: 10px 46px  !important;
   color: #fff;
 }
 
@@ -586,7 +585,6 @@ body {
 
 .contact-page .contact-button {
   margin: 50px auto;
-  text-align: center;
   border-radius: 20px  !important;
   border: 1px solid #25bbe2;
   background: #25bbe2;
@@ -595,7 +593,7 @@ body {
   display: block;
   font-size: 14px;
   font-weight: 400;
-  padding: 8px 27px  !important;
+  padding: 10px 46px  !important;
   color: #fff;
 }
 

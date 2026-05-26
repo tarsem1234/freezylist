@@ -1,8 +1,8 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Property Details'))
 <?php list($width, $height) = getimagesize(public_path("storage/property_images/" . $property->id . '/' . $property->images->first()->image)); ?>
-<?php $fbAppId = env('FB_APP_ID');
-$fbAppVersion = env('FB_APP_VERSION');
+<?php $fbAppId = config('settings.fb_app_id');
+$fbAppVersion = config('settings.fb_app_version');
 ?>
 <meta property="og:url" content="{{ route('frontend.propertyDetails',$property->id) }}" />
 <meta property="og:type" content="website" />
@@ -13,8 +13,8 @@ $fbAppVersion = env('FB_APP_VERSION');
 <meta property="og:image:height" content="<?php echo $height; ?>">
 <meta property="fb:app_id" content="{{ $fbAppId }}" />
 @section('after-styles')
-{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
-{{ Html::style(mix('css/sale-rent-search.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}" media="all">
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/sale-rent-search.css')) }}" media="all">
 @endsection
 @section('content')
 
@@ -130,21 +130,21 @@ $fbAppVersion = env('FB_APP_VERSION');
             ?>
             @if(!Auth::check() || (Auth::check() && Auth::user()->id != $property->user_id))
             <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
-                @if(!Auth::check())
+                @guest
                 <a href="{{route('frontend.auth.login')}}" class="btn">Schedule a Viewing</a>
                 @else
                 <a id="view_availabilites" class="btn">Schedule a Viewing</a>
-                @endif
+                @endguest
             </div>
 
-            @if(!Auth::check())
+            @guest
             <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
-                <a href="{{route('frontend.auth.login')}}" class="btn">Make an Offer</a>
+                <a href="{{route('frontend.auth.login')}}" class="btn btn-primary btn-blue">Make an Offer</a>
             </div>
             @else
             <?php if ($property->property_type == config('constant.inverse_property_type.Rent') && $property->status == config('constant.inverse_property_status.Available')) { ?>
                 <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
-                    <a href="{{route('frontend.rent.offer',$property->id)}}" id="" class="btn">Make an Offer</a>
+                    <a href="{{route('frontend.rent.offer',$property->id)}}" id="" class="btn btn-primary btn-blue">Make an Offer</a>
                     <?php
 //                        $rentOfferExists = false;
 //                        if(isset($property->rentOffer) && count($property->rentOffer)>0){
@@ -162,7 +162,7 @@ $fbAppVersion = env('FB_APP_VERSION');
 <?php } else if ($property->property_type == config('constant.inverse_property_type.Sale') && $property->status == config('constant.inverse_property_status.Available')) { ?>
                 @if(!in_array(Auth::id(), array_column($property->saleOffer->toArray(), 'buyer_id')))
                 <div class="col-md-2 col-sm-4 col-xs-6 get-directions particular-btn">
-                    <a href="{{route('frontend.sale.offer',$property->id)}}" id="" class="btn">Make an Offer</a>
+                    <a href="{{route('frontend.sale.offer',$property->id)}}" id="" class="btn btn-primary btn-blue">Make an Offer</a>
                     <?php
 //                        $saleOfferExists = false;
 //                        if(isset($property->saleOffer) && count($property->saleOffer)>0){
@@ -201,13 +201,17 @@ $fbAppVersion = env('FB_APP_VERSION');
 
                 </div>
             </div>
+            
+            <!--
             @if($property->display_phone == 1 && !empty($property->user->phone_no))
             <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
                 <a class="btn phone_us">Phone: {{$property->user->phone_no??""}}</a>
             </div>
             @endif
-            <div class="fb-share-button" data-href="{{route('frontend.propertyDetails',$property->id)}}" data-layout="button_count" data-size="small" data-mobile-iframe="true">
-                <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={{urlencode(route('frontend.propertyDetails',$property->id))}}%2F&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Share</a>
+            -->
+            
+            <div class= "col-md-2 col-sm-4 col-xs-6 back-to-listings particular-btn" data-href="{{route('frontend.propertyDetails',$property->id)}}" data-layout="button_count" data-size="small" data-mobile-iframe="true">
+                <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u={{urlencode(route('frontend.propertyDetails',$property->id))}}%2F&amp;src=sdkpreparse" class="btn">Share On Facebook</a>
             </div>
         </div>
     </div>
@@ -215,7 +219,7 @@ $fbAppVersion = env('FB_APP_VERSION');
         <div class="col-sm-12 img-map">
             <!--<div id="map"></div>-->
             <iframe width="100%" height="100%" frameborder="0" style="border:0"
-                    src="https://www.google.com/maps/embed/v1/place?key=<?= env('GOOGLE_MAP_API_KEY') ?>&q={{$property->street_address . ', ' .getCityName($property->city_id).', '.findState($property->state_id)}}" allowfullscreen>
+                    src="https://www.google.com/maps/embed/v1/place?key=<?= config('settings.google_map_api_key') ?>&q={{$property->street_address . ', ' .getCityName($property->city_id).', '.findState($property->state_id)}}" allowfullscreen>
             </iframe>
         </div>
     </div>
@@ -223,15 +227,21 @@ $fbAppVersion = env('FB_APP_VERSION');
         <div class="price-property-info-tabs">
             <div class="col-sm-12 price-heading">
                 <h4 class="bld">Price : &nbsp;<span class="money">{{round($property->price)??$notAvailable }} </span></h4>
+
                 <div class="btns-price-row">
+                    
+                    @if($property->display_phone == 1 && !empty($property->user->phone_no))
+                    <a class="btn phone_us">{Ph: {{$property->user->phone_no??""}}}</a>
+                    @endif
+                
                     @if(Auth::id() == $property->user->id)
                     <a href="#" class="btn btn-your-own-property">Your Own Property</a>
                     @else
-                    @if(Auth::check())
+                    @auth
                     <a id="view_seller_modal" class="btn btn-contact-seller">Contact Seller</a>
                     @else
                     <a href="{{ route('frontend.auth.login') }}" class="btn btn-contact-seller">Contact Seller</a>
-                    @endif
+                    @endauth
                     @endif
                 </div>
             </div>
@@ -638,7 +648,7 @@ $fbAppVersion = env('FB_APP_VERSION');
                 </div>
                 <div class="modal-body">
                     <form action="{{route('frontend.contactMessage')}}" method="POST" class="form-horizontal list-seller-form">
-                        <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        @csrf
                         <input type="hidden" name="user_id" value="{{ encrypt($property->user_id) }}">
                         <input type="hidden" name="property_id" value="{{ encrypt($property->id) }}">
                         <div class="row form-group">
@@ -728,10 +738,10 @@ $fbAppVersion = env('FB_APP_VERSION');
 @endsection
 
 @section('after-scripts')
-{{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
-{{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
-{{ Html::script("js/jquery.mask.js") }}
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>"></script>
+<script src="{{ asset("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}"></script>
+<script src="{{ asset("js/backend/plugin/datatables/dataTables-extend.js") }}"></script>
+<script src="{{ asset("js/jquery.mask.js") }}"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= config('settings.google_map_api_key') ?>"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" type="text/css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>

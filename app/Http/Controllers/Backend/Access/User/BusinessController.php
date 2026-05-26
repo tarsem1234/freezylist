@@ -2,19 +2,20 @@
 
 namespace App\Http\Controllers\Backend\Access\User;
 
-use Request;
-use App\Models\Access\User\User;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Backend\Access\User\ManageUserRequest;
+use App\Http\Requests\Backend\Access\User\StoreUserRequest;
+use App\Models\Access\User\User;
 use App\Repositories\Backend\Access\Role\RoleRepository;
 use App\Repositories\Backend\Access\User\UserRepository;
-use App\Http\Requests\Backend\Access\User\StoreUserRequest;
-use App\Http\Requests\Backend\Access\User\ManageUserRequest;
-use Auth;
-
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Request;
+use Illuminate\View\View;
 
 class BusinessController extends Controller
 {
     protected $users;
+
     protected $roles;
 
     public function __construct(UserRepository $users, RoleRepository $roles)
@@ -23,27 +24,29 @@ class BusinessController extends Controller
         $this->roles = $roles;
     }
 
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $businessUsers = User::whereHas('roles',
-                    function($query) {
-                    $query->where('name', 'Business');
-                })
-                ->with('business_profile')->where('status',1)->get();
-//                dd($businessUsers);
+            function ($query) {
+                $query->where('name', 'Business');
+            })
+            ->with('business_profile')->where('status', 1)->get();
+
+        //                dd($businessUsers);
         return view('backend.access.business_index', compact('businessUsers'));
     }
 
-    public function create()
+    public function create(): View
     {
         $business = true;
 
         return view('backend.access.business_create', compact('business'))
-                ->withRoles($this->roles->getAll());
+            ->with('roles', $this->roles->getAll());
     }
 
-    public function store(StoreUserRequest $request)
+    public function store(StoreUserRequest $request): RedirectResponse
     {
+        // dd($request);
         $this->users->create(
             [
                 'data' => $request->only(
@@ -51,20 +54,34 @@ class BusinessController extends Controller
                     'confirmed', 'confirmation_email'
                 ),
                 'roles' => $request->only('assignees_roles'),
-        ]);
+            ]);
 
         return redirect()->route('admin.access.business.index')->withFlashSuccess(trans('alerts.backend.users.created'));
     }
 
-    public function deactivated(ManageUserRequest $request)
+    public function deactivated(ManageUserRequest $request): View
     {
         $business = true;
-        return view('backend.access.business_deactivated', compact('business'));
+        $businessUsers = User::whereHas('roles',
+            function ($query) {
+                $query->where('name', 'Business');
+            })
+            ->with('business_profile')->where('status', 0)->get();
+
+        // dd($businessUsers);
+        return view('backend.access.business_deactivated', compact('business', 'businessUsers'));
     }
 
-    public function deleted(ManageUserRequest $request)
+    public function deleted(ManageUserRequest $request): View
     {
         $business = true;
-        return view('backend.access.business_deleted', compact('business'));
+        $businessUsers = User::whereHas('roles',
+            function ($query) {
+                $query->where('name', 'Business');
+            })
+            ->with('business_profile')->onlyTrashed()->get();
+
+        // dd($businessUsers);
+        return view('backend.access.business_deleted', compact('business', 'businessUsers'));
     }
 }

@@ -1,7 +1,7 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Documents For download By Owner'))   
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/dashboard.css')) }}" media="all">
 <style>#submenu-Documents{ font-weight: bold;color: #000;}</style>
 @endsection  
 @section('content')
@@ -49,7 +49,7 @@
                                                     }
                                                 }
                                             }
-                                            if (count($sentDocuments->signatures) > 0) {
+                                            if (!empty($sentDocuments->signatures)) {
                                                 foreach ($sentDocuments->signatures as $document) {
                                                     if ($document->signature_type == config('constant.inverse_signature_type.sale agreement')) {
                                                         $saleAgreement = true;

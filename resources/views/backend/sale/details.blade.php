@@ -2,7 +2,7 @@
 @section ('title', ('Sale Details'))
 
 @section('after-styles')
-{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
+<link type="text/css" rel="stylesheet" href="{{ asset("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}" media="all">
 @endsection
 <?php // dd($additional_information->toArray()); ?>
 @section('page-header')
@@ -23,6 +23,9 @@
         text-align: left;
         border-top: 1px solid #ddd !important;
     }
+    span.money:before {
+    content: '$';
+}
     th{
     }
     #profile-pills h3{
@@ -101,7 +104,7 @@
         <div class="">
             <div class="panel panel-default">
                 <div class="panel-heading">
-                    <h4 class="bld"><b>Price : </b><span class="money">@if($details->price){{round($details->price)}} @else {{ $notAvailable }} @endif </span></h4>
+                    <h4 class="bld"><b>Price : </b><span class="money">@if($details->price){{$details->price}} @else {{ $notAvailable }} @endif </span></h4>
                 </div>
                 <div class="panel-body">
                     <ul class="nav nav-pills">
@@ -427,7 +430,7 @@
                             <a class="thumbnail">
                                 <?php if($details->images) { ?>
                                 @foreach($details->images as $image)
-                                <img src="{{ asset('storage' . '/' . $image->image) }}" alt="">
+                                <img src="{{ asset('storage' . '/property_images/'.$details->id.'/'. $image->image) }}" alt="">
                                 @endforeach
                                 <?php } else {?>
                                 <p>NA</p>
@@ -448,8 +451,11 @@
 @endsection
 
 @section('after-scripts')
-{{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
-{{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
+
+<script src="{{ asset("js/backend.js?id=8f04b57585693f409f4d") }}"></script>
+<script src="{{ asset("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}"></script>
+<script src="{{ asset("js/backend/plugin/datatables/dataTables-extend.js") }}"></script>
+
 <script>
      $('.money').mask('000,000,000,000,000', {reverse: true});
 </script>

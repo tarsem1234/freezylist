@@ -1,7 +1,7 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('VA-FHA Loan Addendum'))
 @section('after-styles')
-{{ Html::style(mix('css/contract-tools-buyer.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/contract-tools-buyer.css')) }}" media="all">
 @endsection
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
@@ -20,7 +20,7 @@
                     $buyersArray = [];
                     $sellersArray = [];
                     foreach ($offer->signatures as $sign) {
-                        if (in_array($sign['type'], array(1, 3))) {
+                        if (in_array($sign['type'], [1, 3])) {
                             $buyersArray[] = $sign['fullname'];
                         } else {
                             $sellersArray[] = $sign['fullname'];
@@ -92,7 +92,7 @@
 </div><!--</contract-tools-seller-common>-->
 @endsection
 @section('after-scripts')
-{{ Html::script(asset('js/moment.min.js')) }}
+<script src="{{ asset(asset('js/moment.min.js')) }}"></script>
 <script>
     $(document).ready(function () {
         $("#ad_loan_update").click(function (e) {

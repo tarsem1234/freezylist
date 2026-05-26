@@ -113,7 +113,7 @@
                     <input class="form-control" id="sd-tenant-ip-{{ $offer->buyer_id+7 }}" readonly="readonly" value="{{ $matchedTenantSignature->ip??"" }}">
                 </div>
                @endif
-                <?php if(isset($offer->tenantQuestionnaire->partners) && count($offer->tenantQuestionnaire->partners) > 0) {
+                <?php if(!empty($offer->tenantQuestionnaire->partners)) {
                     $allPartners = explode(',',$offer->tenantQuestionnaire->partners);
                     foreach($allPartners as $partner){
                         $partnerProfile = getOfferPartnerProfile($partner,$offer->id);
@@ -238,7 +238,7 @@
             </div>
         </div>
     </div>
-    <?php if(isset($offer->landlordQuestionnaire->partners) && count($offer->landlordQuestionnaire->partners) > 0) {
+    <?php if(!empty($offer->landlordQuestionnaire->partners)) {
         $allLandLoardPartners = explode(',',$offer->landlordQuestionnaire->partners);
         foreach($allLandLoardPartners as $landlordpartner){
             $landlordPartnerProfile = getOfferPartnerProfile($landlordpartner,$offer->id);

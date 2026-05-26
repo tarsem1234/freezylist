@@ -2,21 +2,21 @@
 @section ('title', ('Property Details'))
 <?php list($width, $height) = getimagesize(public_path("storage/property_images/" . $vacation->id . '/' . $vacation->images->first()->image)); ?>
 <?php
-$fbAppId = env('FB_APP_ID');
-$fbAppVersion = env('FB_APP_VERSION');
+$fbAppId = config('settings.fb_app_id');
+$fbAppVersion = config('settings.fb_app_version');
 ?>
 <meta property="og:url" content="{{ route('frontend.vacationDetails',$vacation->id) }}" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Freezylist" />
-<meta property="og:description" content="@if($vacation->property_description){{ $vacation->property_description }} @else {{ $notAvailable }} @endif " />
+<meta property="og:description" content="@if($vacation->property_description){{ $vacation->property_description }} @else {{ !empty($notAvailable) ? $notAvailable: ''}} @endif " />
 <meta property="og:image" content="<?php if (isset($vacation->images[0]->image)) { ?> {{asset("storage/property_images/".$vacation->id .'/'.$vacation->images->first()->image)}}" <?php } ?> />
 <meta property="og:image:width" content="<?php echo $width; ?>">
 <meta property="og:image:height" content="<?php echo $height; ?>">
 <meta property="fb:app_id" content="{{ $fbAppId }}" />
 @section('after-styles')
-{{ Html::style(mix('css/vacation-search.css')) }}
-{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
-{{ Html::style(mix('css/sale-rent-search.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/vacation-search.css')) }}" media="all">
+<link type="text/css" rel="stylesheet" href="{{ asset("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}" media="all">
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/sale-rent-search.css')) }}" media="all">
 @endsection
 @section('content')
 <div id="fb-root"></div>
@@ -116,11 +116,11 @@ $fbAppVersion = env('FB_APP_VERSION');
 	<div class="col-sm-12 col-xs-12 all-buttons">
 	    @if(!Auth::check() || (Auth::check() && Auth::user()->id != $vacation->user_id))
 	    <div class="col-md-2 col-sm-4 col-xs-6 schedule-a-viewing particular-btn">
-		@if(!Auth::check())
+		@guest
 		<a href="{{route('frontend.auth.login')}}" class="btn">View Availability</a>
 		@else
 		<a class="btn" id="view_availabilites">View Availability</a>
-		@endif
+		@endguest
 	    </div>
 	    @endif
 	    <div class="col-md-2 col-sm-4 col-xs-6 last-div phone particular-btn">
@@ -192,7 +192,7 @@ $fbAppVersion = env('FB_APP_VERSION');
 					</tr>
 					<tr class="">
 					    <th class="table-heading">Check-In Day:</th>
-					    <td>{{ config('constant.available_weeks.'.$vacation->availableWeeks->first()->checkin_day)??"NA" }}</td>
+					    <td>{{ $vacation->availableWeeks->isNotEmpty() ? config('constant.available_weeks.'.$vacation->availableWeeks->first()->checkin_day) :"NA" }}</td>
 					</tr>
 				    </tbody>
 				</table>
@@ -315,8 +315,8 @@ $fbAppVersion = env('FB_APP_VERSION');
 @endsection
 
 @section('after-scripts')
-{{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
-{{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
+<script src="{{ asset("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}"></script>
+<script src="{{ asset("js/backend/plugin/datatables/dataTables-extend.js") }}"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" type="text/css"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>

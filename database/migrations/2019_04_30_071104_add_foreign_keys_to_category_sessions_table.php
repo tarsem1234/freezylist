@@ -3,33 +3,25 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 
-class AddForeignKeysToCategorySessionsTable extends Migration {
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('category_sessions', function (Blueprint $table) {
+            $table->foreign('category_id', 'category_sessions_ibfk_1')->references('id')->on('categories')->onUpdate('RESTRICT')->onDelete('CASCADE');
+        });
+    }
 
-	/**
-	 * Run the migrations.
-	 *
-	 * @return void
-	 */
-	public function up()
-	{
-		Schema::table('category_sessions', function(Blueprint $table)
-		{
-			$table->foreign('category_id', 'category_sessions_ibfk_1')->references('id')->on('categories')->onUpdate('RESTRICT')->onDelete('CASCADE');
-		});
-	}
-
-
-	/**
-	 * Reverse the migrations.
-	 *
-	 * @return void
-	 */
-	public function down()
-	{
-		Schema::table('category_sessions', function(Blueprint $table)
-		{
-			$table->dropForeign('category_sessions_ibfk_1');
-		});
-	}
-
-}
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('category_sessions', function (Blueprint $table) {
+            $table->dropForeign('category_sessions_ibfk_1');
+        });
+    }
+};

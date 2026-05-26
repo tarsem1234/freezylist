@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section('title', app_name() . ' | Conversation')
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}  
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/dashboard.css')) }}" media="all">  
 <style>#messages{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
@@ -15,15 +15,15 @@
                         <div class="row">  
                             <div class="col-md-12">
                                     <h4>Conversation with {{getFullName($fromUser)}}</h4>
-                                {{Form::open(['route' => ['frontend.messages.conversation', encrypt($fromUser->id)],'id'=>'conversation_form'])}}
+                                {{ html()->form('POST', route('frontend.messages.conversation', [encrypt($fromUser->id)]))->id('conversation_form')->open() }}
                                 <div class="panel panel-default chat-widget">
                                     <!--                                    <div class="panel-heading">
                                                                             <h3 class="panel-title"><i class="fa fa-comments"></i> </h3>
                                                                         </div>-->
                                     <div class="panel-body scrollbar" id="scrollbar"> 
                                         @forelse($messages as $message)
-                                        <div 
-                                            class="message {{$message->user_id === auth()->id() ? 'message-right' : ''}} {{$message->status==0 || $loop->last ? 'unread' : ''}}">
+                                        
+                                        <div class="message {{$message->user_id == Auth::id() ? 'message-right' : ''}} {{$message->status==0 || $loop->last ? 'unread' : ''}}">
                                             <div class="avatar">
                                                 <img class="img-circle avatar" alt="chat avatar" src="{{!empty($message->fromUser->picture)?$message->fromUser->picture:''}}">
                                             </div>
@@ -44,7 +44,7 @@
                                     <div class="panel-footer">
                                         <div class="">
                                             <div class="text-box">
-                                                <textarea class="form-control" name="message" id="message" placeholder="Type A Message" required></textarea>                                           
+                                                <textarea class="form-control" name="message" id="message" placeholder="Type A Message" required="required"></textarea>                                           
                                                 <div class="send-button"><span type="submit" class="btn btn-info btn-lg icon-btn"><i class="fa fa-send"></i> </span></div>
                                             </div>
                                         </div>
@@ -61,7 +61,7 @@
                                     </div>
                                     @endif
                                 </div>
-                                {{Form::close()}}
+                                {{ html()->form()->close() }}
                             </div>
                         </div>
                     </div>

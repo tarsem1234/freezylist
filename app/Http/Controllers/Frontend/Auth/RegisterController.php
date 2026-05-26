@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Frontend\Auth;
 
-use App\Http\Controllers\Controller;
 use App\Events\Frontend\Auth\UserRegistered;
-use Illuminate\Foundation\Auth\RegistersUsers;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\Auth\RegisterRequest;
 use App\Repositories\Frontend\Access\User\UserRepository;
+use Illuminate\Foundation\Auth\RegistersUsers;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 /**
  * Class RegisterController.
@@ -22,8 +24,6 @@ class RegisterController extends Controller
 
     /**
      * RegisterController constructor.
-     *
-     * @param UserRepository $user
      */
     public function __construct(UserRepository $user)
     {
@@ -35,26 +35,22 @@ class RegisterController extends Controller
 
     /**
      * Show the application registration form.
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function showRegistrationForm()
+    public function showRegistrationForm(): View
     {
         return view('frontend.auth.register');
     }
 
     /**
-     * @param RegisterRequest $request
-     *
      * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
      */
-    public function register(RegisterRequest $request)
+    public function register(RegisterRequest $request): RedirectResponse
     {
         if (config('access.users.confirm_email') || config('access.users.requires_approval')) {
             $user = $this->user->create($request->only('first_name', 'last_name', 'email', 'password'));
             event(new UserRegistered($user));
 
-            return redirect($this->redirectPath())->withFlashSuccess(
+            return redirect()->to($this->redirectPath())->withFlashSuccess(
                 config('access.users.requires_approval') ?
                     trans('exceptions.frontend.auth.confirmation.created_pending') :
                     trans('exceptions.frontend.auth.confirmation.created_confirm')
@@ -63,7 +59,7 @@ class RegisterController extends Controller
             access()->login($this->user->create($request->only('first_name', 'last_name', 'email', 'password')));
             event(new UserRegistered(access()->user()));
 
-            return redirect($this->redirectPath());
+            return redirect()->to($this->redirectPath());
         }
     }
 }

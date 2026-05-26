@@ -1,23 +1,23 @@
 <?php
+
 namespace App\Http\Middleware;
 
 use Closure;
-use Session;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
+use Symfony\Component\HttpFoundation\Response;
 
 class CheckSessionHasOfferValues
 {
     /**
      * Handle an incoming request.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
-     * @return mixed
      */
-    public function handle($request, Closure $next) 
+    public function handle(Request $request, Closure $next): Response
     {
-        if(!Session::get('OFFER')){
+        if (! Session::get('OFFER')) {
             return redirect()->route('frontend.recieved.offers');
         }
+
         return $next($request);
     }
 }

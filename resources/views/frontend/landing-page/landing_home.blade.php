@@ -1,12 +1,18 @@
 @extends ('frontend.layouts.app')
-@section ('title', ('Home Page'))
+@section ('title', ('Landing Page'))
+
+@section ('meta_description', ('Freezylist is a Free and Easy Real Estate Application for the By Owner Community. 
+                                Their Software covers homeowners in buying and selling, renting and leasing, Timeshares and Vacation Rentals.'))
+@section ('meta_keywords', ('Real Estate, Exchange, Timeshare, Timeshare Rental, Rental, buy, sell, rent, list, automation, contracts, template, documents, free, easy,
+                            Listings, Learning, Education, Social, Support, Services, Realty, Agents, Brokers, Software, App, Google Maps, API, Signatures,
+                            Closing, Settlement, Owner, Craigslist, Zillow, HotPads, Trulia, FSBO, FRBO, VRBO, Narwhal'))
+
 @section('after-styles')
-{{ Html::style(mix('css/landing-page.css')) }} 
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/landing-page.css')) }}" media="all"> 
 @endsection 
 @section('content')
 
-<div class="bg-img">
-    <img src="{{ asset('/storage/site-images/landing-page.jpg')}}" class="img-responsive img-landing-page" />
+
     <!--<div class="jquery-carousel">
         <div class="carousel" id="jquery-carousel">
             <div class="slides">
@@ -59,10 +65,10 @@
                     </div>
                 </div>
             </div> 
-        </div>-->
+        </div>
     
     </div>
-</div> 
+</div> -->
 <div class="row welcome-freezylist-row">
     <div class="container">
         <div class="img-home-icon">
@@ -70,12 +76,11 @@
         </div>
         <div class="col-sm-12 welcome-freezylist">
             <div class="col-sm-12  col-xs-12 heading-para">
-                <h3>We created a true 'By Owner' application - unlike every other FSBO site...</h3>
-                <p>OUR PLATFORM FEATURES COMPLETE SOLUTIONS FOR <span class="para-green">SELLING, RENTING,</span> OR <span class="para-green">EXCHANGING</span> RESIDENTIAL & VACATION PROPERTIES - IT'S NOW FREE & EASY!</p>
+                <h3>Creators of Free & Easy 'By Owner' Options</h3>
+                <h4> Offering Freedom of Choice For Homeowners With Common Sense Solutions</h4>
                 
                 
-                
-                <div class="container bottom-para">
+                <!-- <div class="container bottom-para"> -->
                     <!--<p>
                         We created a 'By Owner' Suite of cloud services, featuring full listing options to <span class="para-green">Sell, Rent,</span> or <span class="para-green">Exchange</span> Residential & Vacation properties.
                     </p>
@@ -103,16 +108,37 @@
                         </p>
                         
                         -->
+                        <hr style="border: 4px solid white;" />
                         
                         <div class="col-sm-12 col-xs-12 btn-sign-up">
-                            <a href="{{ route('frontend.userCreate') }}" class="btn btn-user">Consumer Sign-Up</a>
-                            <a href="{{ route('frontend.businessCreate') }}" class="btn btn-business">Business Sign-Up</a>
+                            <a href="{{ route('frontend.userCreate') }}" class="btn btn-user"><b>Create User Account</b></a>
+                            <a href="{{ route('frontend.businessCreate') }}" class="btn btn-business"><b>Register My Business</b></a>
                         </div>
+                        
+                    <h4> Create your free account & gain complete access</h4>
+                        
                     <?php } ?>
-                    <p>
+                    
+                    
+                    <!--<p>
                         <span class="para-green">Did we mention our platform is 100% free for both consumers and businesses? Why? See our blog to learn more.</span>
-                    </p>
-                </div>
+                    </p>-->
+                    
+                    <hr style="border: 4px solid white;" />
+
+                    <h4>Welcome to our landing page! Browse our options in the Navigation Links below to learn more about what services we offer.</h4>
+
+               <!-- </div>-->
+                
+                
+                <img src="{{ asset('/storage/site-images/landing-page.png')}}" class="img-responsive img-landing-page" />
+                
+                <a href="{{ route('frontend.businessCreate') }}" style="color:#92c800"> <h4><u>Click Here to Learn More</u></h4></a>
+                
+                <hr style="border: 4px solid white;" />
+                
+                <h3>What can we do for you?</h3>
+                
             </div>
         </div>   
     </div>    
@@ -127,10 +153,10 @@
             <div class="bs-example bs-example-tabs" role="tabpanel" data-example-id="togglable-tabs">
                 <ul id="myTab" class="nav nav-tabs nav-tabs-responsive text-center" role="tablist">       
                     <a class="btn btn-sm btn-main active" href="#home" role="presentation" id="home-tab" role="tab" data-toggle="tab" aria-controls="home" aria-expanded="true">
-                        <span class="tab-text">Listings & Learnings</span>
+                        <span class="tab-text">Listings & Support</span>
                     </a>           
                     <a href="#profile" class="btn btn-sm btn-main btn-support" role="tab" id="profile-tab" data-toggle="tab" aria-controls="profile">
-                        <span class="tab-text">Social & Supporting</span>
+                        <span class="tab-text">Connect & Learn</span>
                     </a>     
                 </ul>
                 <div id="myTabContent" class="tab-content">
@@ -173,12 +199,12 @@
                                 </a>
                             </div> 
                             <div class="col-md-3 col-sm-4 col-xs-12 image-div"  target="_blank">
-                                <a href="#">  
+                                <a href="{{route('frontend.network.support')}}"  target="_blank">   
                                     <div class="listing-image-div">
-                                        <img src="{{ asset('/storage/site-images/Learning Center Link.jpg') }}" class="img-responsive image" alt="property_image"/>
-                                        <div class="overlay">
+                                        <img src="{{ asset('/storage/site-images/Pro Network Link.jpg')}}" class="img-responsive image" alt="property_image"/>
+                                        <div class="overlay"> 
                                             <div class="text-overlay-div">
-                                                <button class="text-button">Learning Center</button>
+                                                <button class="text-button">Pro Network</button>
                                             </div>
                                         </div>
                                     </div>                             
@@ -189,7 +215,7 @@
                     <div role="tabpanel" class="tab-pane fade" id="profile" aria-labelledby="profile-tab">
                         <div class="row">
                             <div class="col-md-3 col-sm-4 col-xs-12 image-div">
-                                <a href="{{ route('frontend.learning.center') }}" target="_blank">  
+                                <a href="{{ route('frontend.network.social') }}" target="_blank">  
                                     <div class="listing-image-div">
                                         <img src="{{ asset('/storage/site-images/Social Network Link.jpg') }}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay">
@@ -225,12 +251,12 @@
                                 </a> 
                             </div> 
                             <div class="col-md-3 col-sm-4 col-xs-12 image-div">
-                                <a href="{{route('frontend.network.support')}}"  target="_blank">   
+                                                                <a href="{{ route('frontend.learning.center') }}" target="_blank">  
                                     <div class="listing-image-div">
-                                        <img src="{{ asset('/storage/site-images/Pro Network Link.jpg')}}" class="img-responsive image" alt="property_image"/>
-                                        <div class="overlay"> 
+                                        <img src="{{ asset('/storage/site-images/Learning Center Link.jpg') }}" class="img-responsive image" alt="property_image"/>
+                                        <div class="overlay">
                                             <div class="text-overlay-div">
-                                                <button class="text-button">Pro Network</button>
+                                                <button class="text-button">Learning Center</button>
                                             </div>
                                         </div>
                                     </div>                             
@@ -238,7 +264,7 @@
                             </div> 
                             
                             <div class="col-md-3 col-sm-4 col-xs-12 image-div">
-                                <a href="{{route('frontend.network.support')}}"  target="_blank">   
+                                <a href="{{route('frontend.documentPortal')}}"  target="_blank">   
                                     <div class="listing-image-div">
                                         <img src="{{ asset('/storage/site-images/Contract Templates Link.jpg')}}" class="img-responsive image" alt="property_image"/>
                                         <div class="overlay"> 
@@ -382,7 +408,7 @@
     }
 </script>
 @if (config('access.captcha.registration'))
-{!! Captcha::script() !!}
+{!! NoCaptcha::renderJs('fr', true, 'recaptcha_callback') !!}
 <script>
     function recaptcha_callback() {
         $('#captchaError').hide();

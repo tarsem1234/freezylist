@@ -7,23 +7,18 @@ use Illuminate\Validation\Rule;
 
 class UpdateRegisterRequest extends Request
 {
-
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize()
+    public function authorize(): bool
     {
         return true;
     }
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
-    public function rules()
+    public function rules(): array
     {
         $userType = ['User', 'Business'];
         $rules = [
@@ -33,7 +28,7 @@ class UpdateRegisterRequest extends Request
             ],
             'email' => 'required',
             'state' => 'required',
-//            'county' => 'required',
+            //            'county' => 'required',
             'city' => 'required',
             'zip_code' => 'required',
             'phone_no' => 'required',
@@ -46,7 +41,7 @@ class UpdateRegisterRequest extends Request
                 'share_profile' => 'required',
                 'loan_status' => 'required',
                 'first_name' => 'required',
-//                'middle_name' => 'required',
+                //                'middle_name' => 'required',
                 'last_name' => 'required',
                 'electronic_signature' => 'required',
             ];
@@ -65,11 +60,11 @@ class UpdateRegisterRequest extends Request
         return $rules;
     }
 
-    public function messages()
+    public function messages(): array
     {
         return [
-//            'g-recaptcha-response.required_if' => trans('validation.required',
-//                ['attribute' => 'captcha']),
+            //            'g-recaptcha-response.required_if' => trans('validation.required',
+            //                ['attribute' => 'captcha']),
         ];
     }
 }

@@ -25,10 +25,16 @@
                     <input class="form-control intro" id="sd-buyer-signature-{{ $offer->sender_id+7 }}" readonly="readonly" value="<?php
                     if (isset($offer->signatures) && count($offer->signatures) > 0 && empty($type)) {
                         $matchedBuyerSignature='';
+                         $have = [];
                         foreach ($offer->signatures as $buyerSignature) {
                             if ($buyerSignature->user_id == $offer->sender_id) {
+                                $test = $buyerSignature->user_id;
+                                if(!in_array( $test, $have) ){
                                 echo $buyerSignature->signature;
                                 $matchedBuyerSignature = $buyerSignature;
+                                 $have[] = $test; 
+                                    
+                                }
                             }
                         }
                     }
@@ -41,7 +47,7 @@
                     <input class="form-control" id="sd-buyer-ip-{{ $offer->sender_id+7 }}" readonly="readonly" value="{{ $matchedBuyerSignature->ip??"" }}">
                 </div>
                 <?php
-                if (isset($offer->buyerQuestionnaire->partners) && count($offer->buyerQuestionnaire->partners) > 0) {
+                 if (!empty($offer->buyerQuestionnaire->partners)) {
                     $allPartners = explode(',', $offer->buyerQuestionnaire->partners);
                     foreach ($allPartners as $index => $partner) {
                           $partnerProfile = getOfferPartnerProfile($partner,$offer->id);
@@ -72,11 +78,18 @@
                             <label>BUYER SIGNATURE:</label>
                             <input id="sd-buyer-signature-<?= $partnerProfile->id + 7; ?>" class="form-control intro" readonly="readonly" value=" <?php
                             if (isset($offer->signatures) && count($offer->signatures) > 0 && empty($type)) {
+                                 $matchedPartnerSignature ='';
+                                  $have = [];
                                 foreach ($offer->signatures as $partnerSigns) {
+                                     
                                     //                        dump($partnerSigns);
                                     if ($partnerProfile->id == $partnerSigns->user_id) {
+                                        $test = $buyerSignature->user_id;
+                                         if(!in_array( $test, $have) ){
                                         echo $partnerSigns->signature;
                                         $matchedPartnerSignature = $partnerSigns;
+                                        $have[]=$test;
+                                         }
                                     }
                                 }
                             }
@@ -108,14 +121,20 @@
                     <input class="form-control intro" id="sd-buyer-signature-{{ $offer->owner_id+7 }}" readonly="readonly" value="<?php
                     if (isset($offer->signatures) && count($offer->signatures) > 0 && empty($type)) {
                         $matchedSellerSignature='';
+                        $have = [];
                         foreach ($offer->signatures as $sellerSignature) {
                             if ($sellerSignature->user_id == $offer->owner_id) {
+                                $test = $sellerSignature->user_id;
+                                if(!in_array( $test, $have) ){
                                 echo $sellerSignature->signature;
                                 $matchedSellerSignature = $sellerSignature;
+                                $have[] = $test; 
+                                }
                             }
                         }
                     }
                     ?>"  style="color:#ff0000;">
+        
                     <label>Date:</label>
                     <input class="form-control" id="sd-buyer-date-{{$offer->owner_id+7}}" readonly="readonly" value="{{ (isset($matchedSellerSignature) && $matchedSellerSignature) ? date_format($matchedSellerSignature->created_at,'Y-m-d'):"" }}">
                     <label>Time:</label>
@@ -127,7 +146,7 @@
         </div>
     </div>
     <?php
-    if (isset($offer->sellerQuestionnaire->partners) && count($offer->sellerQuestionnaire->partners) > 0) {
+    if (!empty($offer->sellerQuestionnaire->partners)) {
         $allPartners = explode(',', $offer->sellerQuestionnaire->partners);
         foreach ($allPartners as $index => $partner) {
            $sellerPartnerProfile = getOfferPartnerProfile($partner,$offer->id);

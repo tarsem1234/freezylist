@@ -256,6 +256,11 @@ h3 {
     }
 
 }
+@media screen and (min-width: 1200px) {
+  .map-view .house-images-row .nested-divs .images {
+        width: 49%;
+    }
+}
 
 
 form .select2-container .select2-selection{
@@ -272,4 +277,8 @@ form .select2-container .select2-selection{
 .login-page .panel .text-bottom {
 	margin: 10px 20px 20px
 }
+.list-view .properties-for-rent-row .nested-div img {
+    width: 100%;
+}
+
 /*Static CSS End*/

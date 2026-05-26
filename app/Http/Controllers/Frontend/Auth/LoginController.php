@@ -2,15 +2,17 @@
 
 namespace App\Http\Controllers\Frontend\Auth;
 
-use App\Helpers\Auth\Auth;
-use Illuminate\Http\Request;
-use App\Exceptions\GeneralException;
-use App\Http\Controllers\Controller;
-use App\Helpers\Frontend\Auth\Socialite;
 use App\Events\Frontend\Auth\UserLoggedIn;
 use App\Events\Frontend\Auth\UserLoggedOut;
-use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use App\Exceptions\GeneralException;
+use App\Helpers\Auth\Auth;
+use App\Helpers\Frontend\Auth\Socialite;
+use App\Http\Controllers\Controller;
 use App\Repositories\Frontend\Access\User\UserSessionRepository;
+use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 /**
  * Class LoginController.
@@ -31,24 +33,17 @@ class LoginController extends Controller
 
     /**
      * Show the application's login form.
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function showLoginForm()
+    public function showLoginForm(): View
     {
         return view('frontend.auth.login')
-            ->withSocialiteLinks((new Socialite())->getSocialLinks());
+            ->with('socialite_links', (new Socialite)->getSocialLinks());
     }
 
     /**
-     * @param Request $request
-     * @param $user
-     *
      * @throws GeneralException
-     *
-     * @return \Illuminate\Http\RedirectResponse
      */
-    protected function authenticated(Request $request, $user)
+    protected function authenticated(Request $request, $user): RedirectResponse
     {
         /*
          * Check to see if the users account is confirmed and active
@@ -65,7 +60,9 @@ class LoginController extends Controller
             throw new GeneralException(trans('exceptions.frontend.auth.confirmation.resend', ['user_id' => $user->id]));
         } elseif (! $user->isActive()) {
             access()->logout();
-            throw new GeneralException(trans('exceptions.frontend.auth.deactivated'));
+
+            return redirect()->back()->withFlashDanger(trans('exceptions.frontend.auth.deactivated'));
+            // throw new GeneralException(trans('exceptions.frontend.auth.deactivated'));
         }
 
         event(new UserLoggedIn($user));
@@ -80,12 +77,8 @@ class LoginController extends Controller
 
     /**
      * Log the user out of the application.
-     *
-     * @param Request $request
-     *
-     * @return \Illuminate\Http\Response
      */
-    public function logout(Request $request)
+    public function logout(Request $request): RedirectResponse
     {
         /*
          * Boilerplate needed logic
@@ -115,13 +108,10 @@ class LoginController extends Controller
         $request->session()->flush();
         $request->session()->regenerate();
 
-        return redirect('/');
+        return redirect()->to('/');
     }
 
-    /**
-     * @return \Illuminate\Http\RedirectResponse
-     */
-    public function logoutAs()
+    public function logoutAs(): RedirectResponse
     {
         //If for some reason route is getting hit without someone already logged in
         if (! access()->user()) {

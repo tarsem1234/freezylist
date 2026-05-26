@@ -3,71 +3,88 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\Pivot;
 
-class Property extends Model {
-
+class Property extends Model
+{
     use SoftDeletes;
 
-    protected $table = "properties";
-
-    public function architechture() {
-        return $this->hasOne('App\Models\PropertyArchitecture', 'property_id');
+    public function architechture(): HasOne
+    {
+        return $this->hasOne(\App\Models\PropertyArchitecture::class, 'property_id');
     }
 
-    public function images() {
-        return $this->hasMany('App\Models\PropertyImage', 'property_id');
+    public function images(): HasMany
+    {
+        return $this->hasMany(\App\Models\PropertyImage::class, 'property_id');
     }
 
-    public function latestImage() {
-        return $this->hasOne('App\Models\PropertyImage', 'property_id')->latest();
+    public function latestImage(): HasOne
+    {
+        return $this->hasOne(\App\Models\PropertyImage::class, 'property_id')->latest();
     }
 
-    public function additional_information() {
-        return $this->belongsToMany('App\Models\AdditionalInformation')->withPivot('property_id', 'additional_information_id');
+    public function additional_information(): BelongsToMany
+    {
+        return $this->belongsToMany(\App\Models\AdditionalInformation::class)->withPivot('property_id', 'additional_information_id');
     }
 
-    public function additional_property() {
-        return $this->belongsToMany('App\Models\additionalInformationProperty')->withPivot('property_id', 'additional_information_id');
+    public function additional_property(): BelongsToMany
+    {
+        return $this->belongsToMany(\App\Models\additionalInformationProperty::class)->withPivot('property_id', 'additional_information_id');
     }
 
-    public function city() {
-        return $this->hasOne('App\Models\City');
+    public function city(): HasOne
+    {
+        return $this->hasOne(\App\Models\City::class);
     }
 
-    public function offers() {
+    public function offers(): HasMany
+    {
         return $this->hasMany('App\Models\Offer');
     }
-    public function rentOffer() {
-        return $this->hasMany('App\Models\RentOffer');
-    }
-    public function saleOffer() {
-        return $this->hasMany('App\Models\SaleOffer');
+
+    public function rentOffer(): HasMany
+    {
+        return $this->hasMany(\App\Models\RentOffer::class);
     }
 
-    public function favorites() {
-        return $this->hasMany('App\Models\Favorite');
+    public function saleOffer(): HasMany
+    {
+        return $this->hasMany(\App\Models\SaleOffer::class);
     }
 
-    public function user() {
-        return $this->belongsTo('App\Models\Access\User\User');
+    public function favorites(): HasMany
+    {
+        return $this->hasMany(\App\Models\Favorite::class);
     }
 
-    public function disclosure() {
-        return $this->hasOne('App\Models\PropertyConditionDisclaimer');
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(\App\Models\Access\User\User::class);
     }
 
-    public function leadBasedPaintHazards() {
-        return $this->hasOne('App\Models\LeadBasedPaintHazards');
+    public function disclosure(): HasOne
+    {
+        return $this->hasOne(\App\Models\PropertyConditionDisclaimer::class);
     }
 
-    public function propertyConditionDisclaimer() {
-        return $this->hasOne('App\Models\PropertyConditionDisclaimer', 'property_id');
+    public function leadBasedPaintHazards(): HasOne
+    {
+        return $this->hasOne(\App\Models\LeadBasedPaintHazards::class);
     }
 
-    public function availability() {
+    public function propertyConditionDisclaimer(): HasOne
+    {
+        return $this->hasOne(\App\Models\PropertyConditionDisclaimer::class, 'property_id');
+    }
+
+    public function availability(): HasMany
+    {
         return $this->hasMany(PropertyAvailability::class);
     }
-
 }

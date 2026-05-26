@@ -26,8 +26,8 @@
 
                             <button class="btn dropdown-toggle btn-sign-up" type="button" data-toggle="dropdown">Sign up</button>
                             <ul class="dropdown-menu">
-                                <li><a href="{{ route('frontend.userCreate') }}">Signup for User</a></li>
-                                <li><a href="{{ route('frontend.businessCreate') }}">Signup for Business</a></li>
+                                <li><a href="{{ route('frontend.userCreate') }}">Create User Account</a></li>
+                                <li><a href="{{ route('frontend.businessCreate') }}">Register My Business</a></li>
                             </ul>
                             <a href="{{ route('frontend.auth.login') }}" class="btn btn-login">Login</a>
                         </div>
@@ -47,7 +47,7 @@
                     </button>
                     <div class="left-side navbar-header">
                         <a href="{{route('frontend.index')}}">
-                            <img src="{{asset('/storage/site-images/logo.png')}}" class="img-responsive" alt="logo-img">
+                            <img src="{{asset('/storage/site-images/logo.png')}}" class="img-responsive" alt="logo-img" style="width:185px;height:63px;">
                         </a>
                     </div>
                     <div id="navbar-collapse" class="navbar-collapse collapse right-side">

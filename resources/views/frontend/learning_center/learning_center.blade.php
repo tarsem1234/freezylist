@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section('title', app_name() . ' | Learning Center') 
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}  
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/dashboard.css')) }}" media="all">  
 <style>
     #learning_center{ font-weight: bold;color: #000;}
     .learning-center{
@@ -10,9 +10,9 @@
                 max-width: 258px;
                 min-width: 258px;
             }
-            a:nth-of-type(3n) {
+            /*a:nth-of-type(3n) {
                 margin-right: 0  ! important;
-            }
+            }*/
         }
     }
     .tooltip{
@@ -36,7 +36,7 @@
                         <div class="row">  
                             <div class="col-md-12"> 
                                 <div class="col-sm-12 col-lg-7  col-md-7 p-zero">
-                                    <h5 class="pull-left welcome-learning-center">Welcome to your personal Learning Center!</h5>
+                                    <h5 class="pull-left welcome-learning-center">Welcome to your personal Learning Center</h5>
                                 </div>
                                 <div class="col-sm-12 col-lg-5 col-md-5 level-img p-zero">
                                     <div class="level-img-points pull-right">
@@ -55,13 +55,15 @@
                         <div class="description">
                             <ul>
                                 <li>
-                                    It’s fun and simple. Clweekly-bonus-sessionick on the learning links, enjoy the brief training modules at your leisure, and earn points towards your account!
+                                    Our learning sessions are brief and easy to follow. 
+                                    Join the weekly bonus sessions & enjoy the brief training modules of your choice. 
+                                    You also earn points for each module which add to your account ranking.
                                 </li>
                             </ul>
-                            <h4 class="m-bottom">*We also offer a new bonus training session each week - Offers bonus points!*</h4>
+                            
                         </div>
                     </div>
-                    <div class="weekly-bonus-session">
+                    <!-- <div class="weekly-bonus-session">
                         @if(!empty($bonusSession))
                         <a href="{{route('frontend.learning.bonus_session', $bonusSession->category_session_id)}}" >
                             Weekly Bonus Session (Click Here!)
@@ -71,12 +73,18 @@
                             Weekly Bonus Session (Click Here!)
                         </a>
                         @endif
-                    </div>
+                    </div> -->
                     <div class="learning-topics">
-                        <div class="col-lg-12 col-sm-12 col-xs-12 mar-top">
+                        <div class="col-lg-12 col-sm-12 col-xs-12">
                             <div class="row"> 
                                 <div class="right-dashboard-div-text">
-                                    <h4 class="m-bottom">Learning Topics <span class="like_to_learn">(What would you like to learn?)</span></h4>
+                                    <div class="col-lg-6">
+                                        <h4 class="m-bottom">Learning Topics <span class="like_to_learn">(What Interests You?)</span></h4>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <h4 class="m-bottom1">*Our weekly bonus session offers bonus points!*</h4>
+                                    </div>
+                                    
                                     <hr class="lc_hr" /> 
                                     <div class="l-topic-btns text-center">
                                         @php $x = 0 @endphp
@@ -103,6 +111,10 @@
                                                 </a>                                          
                                                 @php ++$x @endphp
                                                 @endforeach
+                                                @if(!empty($bonusSession))
+                                                <a data-toggle="tooltip" title="Weekly Bonus" class="btn btn-blue button weekly_bonus_button" href="{{route('frontend.learning.bonus_session', $bonusSession->category_session_id)}}">Weekly Bonus
+                                                </a>
+                                                @endif
                                             </div>
                                         </div>
                                     </div> 
@@ -119,7 +131,7 @@
 
 @section('after-scripts')
 @if (config('access.captcha.registration'))
-{!! Captcha::script() !!}
+{!! NoCaptcha::renderJs('recaptchaCallback') !!}
 @endif
 <script>
     $(document).ready(function(){

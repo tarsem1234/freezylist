@@ -4,7 +4,7 @@ div#learning-points {
 }
 
 #learning-level img {
-  width: 50px;
+  width: 80px;
 }
 
 .lc_hr {
@@ -450,6 +450,10 @@ td.fc-day-top.selectedEvent {
   line-height: 21px;
   font-weight: 400;
   font-size: 14px;
+}
+
+.clear-both {
+  clear: both;
 }
 
 @media screen and (max-width: 992px) {

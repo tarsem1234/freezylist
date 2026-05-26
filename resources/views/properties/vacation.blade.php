@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section ('title', ('Vacation'))
 @section('after-styles') 
-{{ Html::style(mix('css/property.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/property.css')) }}" media="all">
 @section('content')
 <div class="register-page rent-page add-property">
     <div class="content-wrapper">
@@ -17,20 +17,30 @@
     </div>
 
     <div class="container">
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
         <div class="row">
             <div class="col-md-12">
                 <div class="panel panel-default">
                     <div class="panel-body">
                         <!--<div class="panel-heading"></div>-->
                         @if(isset($property))
-                        {{ Form::open(['route' => 'frontend.vacationUpdate', 'class' => 'form-horizontal', 'id'=>'vac_form' ,'enctype'=>"multipart/form-data"]) }}
-                        {{ Form::hidden('property_id', $property->id) }}
-                        {{ Form::hidden('property_submit', 'Update') }}
-                        {{ Form::hidden('property_table_id', $property->id) }}
+                        {{ html()->form('POST', route('frontend.vacationUpdate'))->class('form-horizontal')->id('vac_form')->acceptsFiles()->open() }}
+                        {{ html()->hidden('property_id', $property->id) }}
+                        {{ html()->hidden('property_submit', 'Update') }}
+                        {{ html()->hidden('property_table_id', $property->id) }}
                         @else
-                        {{ Form::open(['route' => 'frontend.vacationStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
+                        {{ html()->form('POST', route('frontend.vacationStore'))->class('form-horizontal')->acceptsFiles()->open() }}
                         @endif
-                        {{ Form::hidden('property_type', config('constant.property_type.3')) }}
+                        {{ html()->hidden('property_type', config('constant.property_type.3')) }}
+                        
 
                         <div class="row">
                             <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
@@ -175,166 +185,257 @@
                                 <textarea class="form-control" type="text" id="owner_address" name="owner_address">{{$property->address??""}}</textarea>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                <h4 class="heading">For Timeshare Information</h4>
-                                <h4>Points Based Vacation Rentals? <span style="color: Red;"> * </span></h4> 
-                                <div class="formField form-group rent-radio">
-                                    <div id="afererror">
-                                        <input type="radio" value="{{ config('constant.point_based_timeshare.1') }}" <?php
-                                        if (isset($property)) {
-                                            if (config('constant.inverse_point_based_timeshare.Yes') == $property->point_based_timeshare) {
-                                                ?> checked="checked" <?php
+                        <div class="hidden_item timeshare-info-div">
+                            <div class="row">
+                                <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                    <h4 class="heading">For Timeshare Information</h4>
+                                    <h4>Points Based Vacation Rentals? <span style="color: Red;"> * </span></h4> 
+                                    <div class="formField form-group rent-radio">
+                                        <div id="afererror">
+                                            <input type="radio" value="{{ config('constant.point_based_timeshare.1') }}" <?php
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_point_based_timeshare.Yes') == $property->point_based_timeshare) {
+                                                    ?> checked="checked" <?php
+                                                       }
                                                    }
-                                               }
-                                               ?> id="timeshare-yes" name="point_based_timeshare">
-                                        <label for="timeshare-yes">Yes</label>
-                                        <input type="radio" value="{{ config('constant.point_based_timeshare.0') }}" <?php
-                                        if (isset($property)) {
-                                            if (config('constant.inverse_point_based_timeshare.No') == $property->point_based_timeshare) {
-                                                ?> checked="checked" <?php
+                                                   ?> id="timeshare-yes" class="deselect-radio" name="point_based_timeshare">
+                                            <label for="timeshare-yes">Yes</label>
+                                            <input type="radio" value="{{ config('constant.point_based_timeshare.0') }}" <?php
+                                            if (isset($property)) {
+                                                if (config('constant.inverse_point_based_timeshare.No') == $property->point_based_timeshare) {
+                                                    ?> checked="checked" <?php
+                                                       }
                                                    }
-                                               }
-                                               ?>  id="timeshare-no" name="point_based_timeshare">
-                                        <label for="timeshare-no">No</label>
+                                                   ?>  id="timeshare-no" class="deselect-radio" name="point_based_timeshare">
+                                            <label for="timeshare-no">No</label>
+                                        </div>
+                                    </div>
+                                    <div class="formField form-group hidden_item" id="points_yes">
+                                        <label for="points">If Yes, enter # of Points:(ex: 1025)</label>
+                                        <input type="text" value="{{ $property->points??"" }}" data-msg-required="Please enter the points" data-msg-number="Please enter the valid number" data-rule-required="true" data-rule-number="true" class="form-control empty-timeshare-value" id="points" name="points" aria-required="true">
                                     </div>
                                 </div>
-                                <div class="formField form-group hidden_item" id="points_yes">
-                                    <label for="points">If Yes, enter # of Points:(ex: 1025)</label>
-                                    <input type="text" value="{{ $property->points??"" }}" data-msg-required="Please enter the points" data-msg-number="Please enter the valid number" data-rule-required="true" data-rule-number="true" class="form-control" id="points" name="points" aria-required="true">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <h4>Is this a lock-out unit? <span style="color: Red;"> * </span></h4>
+                                    <div class="">
+                                        <div class="formField form-group rent-radio">
+                                            <div id="afererrorlock">
+                                                <input type="radio" value="Yes" id="lockout-yes" class="deselect-radio" <?php
+                                                if (isset($property)) {
+                                                    if (config('constant.inverse_lock_out_unit.Yes') == $property->lock_out_unit) {
+                                                        ?> checked="checked" <?php
+                                                           }
+                                                       }
+                                                       ?> name="lock_out_unit">
+                                                <label for="lockout-yes">Yes</label>
+                                                <input type="radio" value="No" id="lockout-no" class="deselect-radio" <?php
+                                                if (isset($property)) {
+                                                    if (config('constant.inverse_lock_out_unit.No') == $property->lock_out_unit) {
+                                                        ?> checked="checked" <?php
+                                                           }
+                                                       }
+                                                       ?> name="lock_out_unit">
+                                                <label for="lockout-no">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                <h4>Is this a lock-out unit? <span style="color: Red;"> * </span></h4>
-                                <div class="">
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <p>(Lockout units are two separate condos, which share a common exterior security door)</p>
+                                    <h4>Variable Weeks?(Please be as specific as possible with availability.) <span style="color: Red;"> * </span></h4>
                                     <div class="formField form-group rent-radio">
-                                        <div id="afererrorlock">
-                                            <input type="radio" value="Yes" id="lockout-yes" <?php
+                                        <div id="afererrorvariable">
+                                            <input type="radio" <?php
                                             if (isset($property)) {
-                                                if (config('constant.inverse_lock_out_unit.Yes') == $property->lock_out_unit) {
+                                                if (config('constant.inverse_variable.Yes') == $property->variable) {
                                                     ?> checked="checked" <?php
                                                        }
                                                    }
-                                                   ?> name="lock_out_unit">
-                                            <label for="lockout-yes">Yes</label>
-                                            <input type="radio" value="No" id="lockout-no" <?php
+                                                   ?> value="Yes" id="variable-yes" class="deselect-radio" name="variable">
+                                            <label for="variable-yes">Yes</label>
+                                            <input type="radio" <?php
                                             if (isset($property)) {
-                                                if (config('constant.inverse_lock_out_unit.No') == $property->lock_out_unit) {
+                                                if (config('constant.inverse_variable.No') == $property->variable) {
                                                     ?> checked="checked" <?php
                                                        }
                                                    }
-                                                   ?> name="lock_out_unit">
-                                            <label for="lockout-no">No</label>
+                                                   ?> value="No" id="variable-no" class="deselect-radio" name="variable">
+                                            <label for="variable-no">No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                    <div class="formField form-group">
+                                        @if(!empty($property->availableWeeks))
+                                        <?php
+                                        $availableWeeks = [];
+                                        foreach ($property->availableWeeks as $weak) {
+                                            $availableWeeks[] = $weak->available_week;
+                                        }
+                                        $weeks = implode(", ", $availableWeeks);
+                                        ?>
+                                        @endif
+                                        <h4 for="available_weeks">Available Timeshare Week(s) : <span style="color: Red;"> * </span></h4>
+                                        <a href="{{asset('storage/documents/Timeshare Calendar.pdf')}}" target="_blank">Refer to Timeshare Calendar</a>
+                                        <textarea rows="1" type="text" class="form-control empty-timeshare-value" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12} [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true"><?php
+                                            if (isset($weeks)) {
+                                                echo $weeks;
+                                            } else {
+                                                
+                                            }
+                                            ?></textarea>
+                                        @if(count($errors->get('available_weeks')) > 0)
+                                        <span class="text text-danger">{{implode('<br>', $errors->get('available_weeks'))}}</span>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                    <div class="select formField form-group">
+                                        <h4 for="checkin_day">Check-In Day : <span style="color: Red;"> * </span></h4>
+                                        <select class="form-control" id="checkin_day" data-msg-required="Please select checkin day" data-rule-required="true" name="checkin_day" aria-required="true">
+                                            <option value="">Choose a day</option>
+                                            
+                                            @foreach(config('constant.available_weeks') as $key=>$week)
+                                            <option  <?php
+                                            if (isset($property) && !empty($property->availableWeeks)) {
+                                                if (!empty($property->availableWeeks[0]->checkin_day) && $key == $property->availableWeeks[0]->checkin_day) {
+                                                    ?> selected="selected" <?php
+                                                    }
+                                                }
+                                                ?>  value="{{ $key }}">{{ $week }}</option>
+                                            @endforeach
+                                        </select>
+                                        @if(count($errors->get('checkin_day')) > 0)
+                                        <span class="text text-danger">{{implode('<br>', $errors->get('checkin_day'))}}</span>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <h4>Willing to exchange this vacation rentals with other owners: </h4>
+                                    <div class="formField form-group rent-radio">
+
+                                        <input type="radio" value="Yes" <?php
+                                        if (isset($property)) {
+                                            if (config('constant.inverse_exchange_timeshare.Yes') == $property->exchange_timeshare) {
+                                                ?> checked="checked" <?php
+                                                   }
+                                               }
+                                               ?>  id="exchange_timeshare-yes" class="deselect-radio" name="exchange_timeshare">
+                                        <label for="exchange_timeshare-yes">Yes</label>
+                                        <input type="radio" value="No" <?php
+                                        if (isset($property)) {
+                                            if (config('constant.inverse_exchange_timeshare.No') == $property->exchange_timeshare) {
+                                                ?> checked="checked" <?php
+                                                   }
+                                               }
+                                               ?> id="exchange_timeshare-no" class="deselect-radio" name="exchange_timeshare">
+                                        <label for="exchange_timeshare-no">No</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row hidden_item" id="exchange-div">
+                                <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+                                    <div class="formField form-group">
+                                        <h4 for="locations">If Yes, what locations would you want to go to?  </h4>
+                                        <textarea type="text" rows="4" class="form-control text-height empty-timeshare-value" id="locations" name="locations">{{$property->locations??""}}</textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+                                    <h4>Available for sale? <span style="color: Red;"> * </span></h4>
+                                    <div class="formField form-group rent-radio">
+                                        <input type="radio" value="Yes" <?php
+                                        if (isset($property)) {
+                                            if (config('constant.inverse_is_available_for_sale.Yes') == $property->is_available_for_sale) {
+                                                ?> checked="checked" <?php
+                                                   }
+                                               }
+                                               ?>  name="is_available_for_sale" id="is_available_for_sale-yes" class="deselect-radio">
+                                        <label for="is_available_for_sale-yes">Yes</label>
+                                        <input type="radio" value="No" <?php
+                                        if (isset($property)) {
+                                            if (config('constant.inverse_is_available_for_sale.No') == $property->is_available_for_sale) {
+                                                ?> checked="checked" <?php
+                                                   }
+                                               }
+                                               ?>  id="is_available_for_sale-no" name="is_available_for_sale" class="deselect-radio">
+                                        <label for="is_available_for_sale-no">No</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hidden_item avail_sale-yes">
+                                <div class="row ">
+                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                                        <div class="formField form-group">
+                                            <h4 for="sale_price">For Sale Price: $ </h4>
+                                            <input type="number" value="{{$property->sale_price??""}}" class="form-control empty-timeshare-value empty-timeshare-sale-value" id="sale_price" name="sale_price" data-msg-required="Please enter sale price">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12"> 
+                                        <div class="select formField form-group">
+                                            <h4 for="ownership_type">Ownership Type: </h4>
+                                            <select class="form-control" id="ownership_type" name="ownership_type" required="true">
+                                                <option value="">Choose an item</option>
+                                                @foreach(config('constant.ownership_type') as $key=>$sleep)
+                                                <option <?php
+                                                if (isset($property)) {
+                                                    if ($key == $property->ownership_type) {
+                                                        ?> selected="selected" <?php
+                                                        }
+                                                    }
+                                                    ?> value="{{$key}}">{{$sleep}}</option>
+                                                @endforeach
+                                            </select>
+                                            @if(count($errors->get('ownership_type')) > 0)
+                                            <span class="text text-danger">{{implode('<br>', $errors->get('ownership_type'))}}</span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item ownership_child" id="lease_price">
+                                        <div class="formField form-group">
+                                            <h4 for="lease_expire_year">If Leased, enter the year lease will expire (ex: 2018) <span style="color: Red;"> * </span></h4>
+                                            <input type="number" value="{{$property->lease_expire_year??""}}" class="form-control empty-timeshare-value empty-timeshare-sale-value" id="lease_expire_year" name="lease_expire_year">
+                                            @if(count($errors->get('lease_expire_year')) > 0)
+                                            <span class="text text-danger">{{$errors->first('lease_expire_year')}}</span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item ownership_child" id="points_price">
+                                        <div class="formField form-group">
+                                            <h4 for="how_many_points">If Points, How many points  (ex: 1025) : <span style="color: Red;"> * </span></h4>
+                                            <input type="number" value="{{$property->how_many_points??""}}" class="form-control empty-timeshare-value empty-timeshare-sale-value" id="how_many_points" name="how_many_points" data-msg-required="Please enter points">
+                                            @if(count($errors->get('how_many_points')) > 0)
+                                            <span class="text text-danger">{{ $errors->first('how_many_points')}}</span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
+                                        <div class="formField form-group"> 
+                                            <h4 for="annual_maintenance_fees">Annual Maintenance Fees: $ </h4>
+                                            <input type="number" value="{{$property->annual_maintenance_fees??""}}" class="form-control empty-timeshare-value empty-timeshare-sale-value" id="annual_maintenance_fees" name="annual_maintenance_fees" >
+                                            @if(count($errors->get('resort_name')) > 0)
+                                            <span class="text text-danger">{{ $errors->first('annual_maintenance_fees')}}</span>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                <p>(Lockout units are two separate condos, which share a common exterior security door)</p>
-                                <h4>Variable Weeks?(Please be as specific as possible with availability.) <span style="color: Red;"> * </span></h4>
-                                <div class="formField form-group rent-radio">
-                                    <div id="afererrorvariable">
-                                        <input type="radio" <?php
-                                        if (isset($property)) {
-                                            if (config('constant.inverse_variable.Yes') == $property->variable) {
-                                                ?> checked="checked" <?php
-                                                   }
-                                               }
-                                               ?> value="Yes" id="variable-yes" name="variable">
-                                        <label for="variable-yes">Yes</label>
-                                        <input type="radio" <?php
-                                        if (isset($property)) {
-                                            if (config('constant.inverse_variable.No') == $property->variable) {
-                                                ?> checked="checked" <?php
-                                                   }
-                                               }
-                                               ?> value="No" id="variable-no" name="variable">
-                                        <label for="variable-no">No</label>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
-                                    @if(!empty($property->availableWeeks))
-                                    <?php
-                                    $availableWeeks = [];
-                                    foreach ($property->availableWeeks as $weak) {
-                                        $availableWeeks[] = $weak->available_week;
-                                    }
-                                    $weeks = implode(", ", $availableWeeks);
-                                    ?>
-                                    @endif
-                                    <h4 for="available_weeks">Available Timeshare Week(s) : <span style="color: Red;"> * </span></h4>
-                                    <a href="{{asset('storage/documents/Timeshare Calendar.pdf')}}" target="_blank">Refer to Timeshare Calendar</a>
-                                    <textarea rows="1" type="text" class="form-control" data-msg-required="Please enter available weeks" data-rule-required="true" id="available_weeks" name="available_weeks" placeholder="Format Ex: {1,3,5,7,12} [Enter Week Number(s) Only - See Calendar Above]" required="true" aria-required="true"><?php
-                                        if (isset($weeks)) {
-                                            echo $weeks;
-                                        } else {
-                                            
-                                        }
-                                        ?></textarea>
-                                    @if(count($errors->get('available_weeks')) > 0)
-                                    <span class="text text-danger">{{implode('<br>', $errors->get('available_weeks'))}}</span>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                <div class="select formField form-group">
-                                    <h4 for="checkin_day">Check-In Day : <span style="color: Red;"> * </span></h4>
-                                    <select class="form-control" id="checkin_day" data-msg-required="Please select checkin day" data-rule-required="true" name="checkin_day" aria-required="true">
-                                        <option value="">Choose a day</option>
-                                        @foreach(config('constant.available_weeks') as $key=>$week)
-                                        <option  <?php
-                                        if (isset($property) && !empty($property->availableWeeks)) {
-                                            if ($key == $property->availableWeeks[0]->checkin_day) {
-                                                ?> selected="selected" <?php
-                                                }
-                                            }
-                                            ?>  value="{{ $key }}">{{ $week }}</option>
-                                        @endforeach
-                                    </select>
-                                    @if(count($errors->get('checkin_day')) > 0)
-                                    <span class="text text-danger">{{implode('<br>', $errors->get('checkin_day'))}}</span>
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                <h4>Willing to exchange this vacation rentals with other owners: <span style="color: Red;"> * </span></h4>
-                                <div class="formField form-group rent-radio">
 
-                                    <input type="radio" value="Yes" <?php
-                                    if (isset($property)) {
-                                        if (config('constant.inverse_exchange_timeshare.Yes') == $property->exchange_timeshare) {
-                                            ?> checked="checked" <?php
-                                               }
-                                           }
-                                           ?>  id="exchange_timeshare-yes" name="exchange_timeshare">
-                                    <label for="exchange_timeshare-yes">Yes</label>
-                                    <input type="radio" value="No" <?php
-                                    if (isset($property)) {
-                                        if (config('constant.inverse_exchange_timeshare.No') == $property->exchange_timeshare) {
-                                            ?> checked="checked" <?php
-                                               }
-                                           }
-                                           ?> id="exchange_timeshare-no" name="exchange_timeshare">
-                                    <label for="exchange_timeshare-no">No</label>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
-                                <div class="formField form-group">
-                                    <h4 for="locations">If Yes, what locations would you want to go to?  </h4>
-                                    <textarea type="text" rows="4" class="form-control text-height" id="locations" name="locations">{{$property->locations??""}}</textarea>
-                                </div>
-                            </div>
-                        </div>
+
+
                         <div class="row">
                             <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12 m-t-md">
                                 <div class="form-group">
@@ -367,8 +468,8 @@
                                                     <div class="new-img-area file-upload">
                                                         <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
                                                         <div class="file-upload__input">Browse</div>
-                                                        <span class="file_error error">File size is greater than 1MB</span>
-                                                        <span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
+                                                        <span class="file_error error">File size is greater than 2 MB</span>
+                                                        <!--<span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>-->
                                                     </div>
                                                 </div>
                                                 @else
@@ -379,8 +480,8 @@
                                                     <div class="new-img-area file-upload">
                                                         <input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
                                                         <div class="file-upload__input">Browse</div>  
-                                                        <span class="file_error error">File size is greater than 1MB</span>
-                                                        <span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
+                                                        <span class="file_error error">File size is greater than 2 MB</span>
+                                                        <!--<span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>-->
                                                     </div>
                                                 </div>
                                                 @endif
@@ -501,96 +602,15 @@
                                 <div class="row">
                                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                         <div class="formField form-group">
-                                            <h4 for="property_description">Property Description : <span style="color: Red;"> * </span></h4>
-                                            <textarea type="text" rows="4" required="true" class="form-control text-height" id="property_description" name="property_description" data-msg-required="Please enter property details">{{$property->property_description??""}}</textarea>
+                                            <h4 for="property_description">Property Description : </h4>
+                                            <textarea type="text" rows="4"  class="form-control text-height" id="property_description" name="property_description" data-msg-required="Please enter property details">{{$property->property_description??""}}</textarea>
                                             @if(count($errors->get('property_description')) > 0)
                                             <span class="text text-danger">{{implode('<br>', $errors->get('property_description'))}}</span>
                                             @endif
                                         </div>
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
-                                        <h4>Available for sale? <span style="color: Red;"> * </span></h4>
-                                        <div class="formField form-group rent-radio">
-                                            <input type="radio" value="Yes" <?php
-                                            if (isset($property)) {
-                                                if (config('constant.inverse_is_available_for_sale.Yes') == $property->is_available_for_sale) {
-                                                    ?> checked="checked" <?php
-                                                       }
-                                                   }
-                                                   ?>  name="is_available_for_sale" id="is_available_for_sale-yes">
-                                            <label for="is_available_for_sale-yes">Yes</label>
-                                            <input type="radio" value="No" <?php
-                                            if (isset($property)) {
-                                                if (config('constant.inverse_is_available_for_sale.No') == $property->is_available_for_sale) {
-                                                    ?> checked="checked" <?php
-                                                       }
-                                                   }
-                                                   ?>  id="is_available_for_sale-no" name="is_available_for_sale">
-                                            <label for="is_available_for_sale-no">No</label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row hidden_item" id="avail_sale-yes">
-                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                        <div class="formField form-group">
-                                            <h4 for="sale_price">For Sale Price: $ </h4>
-                                            <input type="number" value="{{$property->sale_price??""}}" class="form-control" id="sale_price" name="sale_price" data-msg-required="Please enter sale price">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12"> 
-                                        <div class="select formField form-group">
-                                            <h4 for="ownership_type">Ownership Type: <span style="color: Red;"> * </span></h4>
-                                            <select class="form-control" id="ownership_type" name="ownership_type" required="true">
-                                                <option value="">Choose an item</option>
-                                                @foreach(config('constant.ownership_type') as $key=>$sleep)
-                                                <option <?php
-                                                if (isset($property)) {
-                                                    if ($key == $property->ownership_type) {
-                                                        ?> selected="selected" <?php
-                                                        }
-                                                    }
-                                                    ?> value="{{$key}}">{{$sleep}}</option>
-                                                @endforeach
-                                            </select>
-                                            @if(count($errors->get('ownership_type')) > 0)
-                                            <span class="text text-danger">{{implode('<br>', $errors->get('ownership_type'))}}</span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item ownership_child" id="lease_price">
-                                        <div class="formField form-group">
-                                            <h4 for="lease_expire_year">If Leased, enter the year lease will expire (ex: 2018) <span style="color: Red;"> * </span></h4>
-                                            <input type="number" value="{{$property->lease_expire_year??""}}" class="form-control" id="lease_expire_year" name="lease_expire_year">
-                                            @if(count($errors->get('lease_expire_year')) > 0)
-                                            <span class="text text-danger">{{$errors->first('lease_expire_year')}}</span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12 hidden_item ownership_child" id="points_price">
-                                        <div class="formField form-group">
-                                            <h4 for="how_many_points">If Points, How many points  (ex: 1025) : <span style="color: Red;"> * </span></h4>
-                                            <input type="number" value="{{$property->how_many_points??""}}" class="form-control" id="how_many_points" name="how_many_points" data-msg-required="Please enter points">
-                                            @if(count($errors->get('how_many_points')) > 0)
-                                            <span class="text text-danger">{{ $errors->first('how_many_points')}}</span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 col-lg-6 col-sm-12 col-xs-12">
-                                        <div class="formField form-group"> 
-                                            <h4 for="annual_maintenance_fees">Annual Maintenance Fees: $ <span style="color: Red;"> * </span></h4>
-                                            <input type="number" value="{{$property->annual_maintenance_fees??""}}" class="form-control" id="annual_maintenance_fees" name="annual_maintenance_fees" >
-                                            @if(count($errors->get('resort_name')) > 0)
-                                            <span class="text text-danger">{{ $errors->first('annual_maintenance_fees')}}</span>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
+
                                 <div class="row">
                                     <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
                                         <div class="submit-listing form-group text-center">
@@ -601,7 +621,7 @@
                                     </div>
                                 </div>
                             </div>
-                            {{ Form::close() }}
+                            {{ html()->form()->close() }}
                         </div>
                     </div><!-- panel -->
                 </div><!-- panel -->
@@ -613,21 +633,21 @@
 @endsection
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= config('settings.google_map_api_key') ?>"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js" type="text/javascript"></script>
 <script id="more_image" type="text/html">
     <div class="new-img-area file-upload">
         <input class="files form-control more-option" id="upload_photo<%=copynum%>" name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true" id="upload_photo">
         <div class="file-upload__input">Browse</div>
         <span class="delete-image">&#10005</span>
-        <span class="file_error error">File size is greater than 1MB</span>
-        <span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
+        <span class="file_error error">File size is greater than 2 MB</span>
+        <!--<span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>-->
     </div>
 </script>
 <script>
 var imagesLimit = parseInt("{{config('constant.image_count')}}");
 </script>
-{{ Html::script('js/property.js') }}
+<script src="{{ asset('js/property.js') }}"></script>
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
     $(document).ready(function () {
@@ -651,7 +671,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
             for (var i = 0; i < length; i++) {
                 var file_size = $('#upload_photo' + i)[0].files[0].size;
-                if (file_size > 1000000) {
+                if (file_size > 2000000) {
                     imageErrors++;
                     $('#upload_photo' + i).siblings(".file_error").show();
                 } else {
@@ -660,15 +680,15 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             }
 
             var _URL = window.URL || window.webkitURL;
-            for (var j = 0; j < length; j++) {
-                var tmpImg = $('#upload_photo' + j).siblings('.testtmp');
-                if (tmpImg.height() > 1024 || tmpImg.width() > 1024 || tmpImg.height() < 315 || tmpImg.width() < 600) {
-                    $('#upload_photo' + j).siblings('.dimension_error').show();
-                    imageErrors++;
-                } else {
-                    $('#upload_photo' + j).siblings('.dimension_error').hide();
-                }
-            }
+//            for (var j = 0; j < length; j++) {
+//                var tmpImg = $('#upload_photo' + j).siblings('.testtmp');
+//                if (tmpImg.height() > 1024 || tmpImg.width() > 1024 || tmpImg.height() < 315 || tmpImg.width() < 600) {
+//                    $('#upload_photo' + j).siblings('.dimension_error').show();
+//                    imageErrors++;
+//                } else {
+//                    $('#upload_photo' + j).siblings('.dimension_error').hide();
+//                }
+//            }
 
             if (imageErrors > 0) {
                 return false;
@@ -682,28 +702,28 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
         $(document).on('change', '.files', function () {
             var changeSelector = $(this);
             var checkSize = $(this)[0].files[0].size;
-            if (checkSize < 1000000) {
+            if (checkSize < 2000000) {
                 changeSelector.siblings('.file_error').hide();
-            } else if (checkSize > 1000000) {
+            } else if (checkSize > 2000000) {
                 setTimeout(function () {
                     changeSelector.siblings('.file_error').show();
                 }, 1000);
             }
 
-            var file, img;
-            if (file = this.files[0]) {
-                img = new Image();
-                img.onload = function () {
-                    if (this.width > 600 && this.height > 315 && this.width < 1024 && this.height < 1024) {
-                        changeSelector.siblings('.dimension_error').hide();
-                    } else if (this.width < 600 || this.height < 315 || this.width > 1024 || this.height > 1024) {
-                        setTimeout(function () {
-                            changeSelector.siblings('.dimension_error').show();
-                        }, 1000);
-                    }
-                };
-                img.src = _URL.createObjectURL(file);
-            }
+//            var file, img;
+//            if (file = this.files[0]) {
+//                img = new Image();
+//                img.onload = function () {
+//                    if (this.width > 600 && this.height > 315 && this.width < 1024 && this.height < 1024) {
+//                        changeSelector.siblings('.dimension_error').hide();
+//                    } else if (this.width < 600 || this.height < 315 || this.width > 1024 || this.height > 1024) {
+//                        setTimeout(function () {
+//                            changeSelector.siblings('.dimension_error').show();
+//                        }, 1000);
+//                    }
+//                };
+//                img.src = _URL.createObjectURL(file);
+//            }
         });
 
         //    removing select errors here
@@ -748,8 +768,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
         var city_id = $('#city').attr('data-city_id');
         var state_id = $('#state').attr('data-state_id');
         var countryId = $('#country').attr('data-country_id');  //stored database values
-        console.log(state_id);
-        console.log(city_id);
         if (countryId) {
             var country_id = countryId;
         } else {
@@ -887,7 +905,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     $('#latitude').val(results[0].geometry.location.lat());
                     $('#longitude').val(results[0].geometry.location.lng());
                 } else {
-                    console.log('Something got wrong');
+                    console.log('Something got wrong with google maps');
                 }
             });
 
@@ -955,25 +973,44 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
         // available for sale option
         $('#is_available_for_sale-yes').click(function () {
-            $("#avail_sale-yes").show();
+            $(".avail_sale-yes").show();
         });
         $("#is_available_for_sale-no").click(function () {
-            $("#avail_sale-yes").hide();
+            $(".avail_sale-yes").hide();
             $("#avail_sale-yes input").val('');
+            $("#ownership_type").val(null).trigger('change');
+             $(".empty-timeshare-sale-value").val("");
         });
         if ($("#is_available_for_sale-yes").is(':checked')) {
-            $("#avail_sale-yes").show();
+            $(".avail_sale-yes").show();
         }
 
         //  owner property zip and address show code
         $("#owner-vacation_property_type").click(function () {
             $("#vacation-list-zip, #vacation-list-address").show();
+            $(".timeshare-info-div").hide();
+            $(".deselect-radio").prop('checked',false);
+            $(".empty-timeshare-value").val("");
+            $(".avail_sale-yes").hide();
+            $("#points_yes").hide();
+            $("#checkin_day").val(null).trigger('change');
+            $("#ownership_type").val(null).trigger('change');
+            
         });
+        
         $("#timeshare-vacation_property_type").click(function () {
             $("#vacation-list-zip, #vacation-list-address").hide();
             $("#owner_zip, #owner_address").val('');
+            $(".timeshare-info-div").show();
         });
-
+        //willing to exchnage
+        $("#exchange_timeshare-yes").click(function () {
+            $("#exchange-div").show();
+        });
+        $("#exchange_timeshare-no").click(function () {
+            $("#exchange-div").hide();
+            $("#locations").val('');
+        });
         //  lockout unit
         $("#timeshare-yes").click(function () {
             $("#points_yes").show();
@@ -982,6 +1019,7 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
             $("#points_yes").hide();
             $("#points").val('');
         });
+        
         if ($("#timeshare-yes").is(':checked')) {
             $("#points_yes").show();
         }
@@ -1000,6 +1038,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 $('.ownership_child').hide();
                 $('.ownership_child input').val('');
                 $("#points_price").show();
+            } else {
+                $("#points_price").hide();
+                $("#lease_price").hide();
             }
         });
         if ($('#ownership_type').val() == 2) {
@@ -1026,9 +1067,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 variable: {
                     required: true
                 },
-                exchange_timeshare: {
-                    required: true
-                },
+//                exchange_timeshare: {
+//                    required: true
+//                },
                 rental_price_negotiable: {
                     required: true
                 },
@@ -1053,19 +1094,19 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                         }
                     }
                 },
-                locations: {
-                    required: function (element) {
-                        if ($('#exchange_timeshare-yes').is(":checked")) {
-                            return true;
-                        } else {
-                            return false;
-                        }
-                    }
-                },
-                annual_maintenance_fees: {
-                    required: true,
-                    maxlength: 4
-                },
+//                locations: {
+//                    required: function (element) {
+//                        if ($('#exchange_timeshare-yes').is(":checked")) {
+//                            return true;
+//                        } else {
+//                            return false;
+//                        }
+//                    }
+//                },
+//                annual_maintenance_fees: {
+//                    required: true,
+//                    maxlength: 4
+//                },
                 lease_expire_year: {
                     required: function (element) {
                         if ($("#ownership_type").val() == 2) {
@@ -1096,9 +1137,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 }
             },
             messages: {
-                annual_maintenance_fees: {
-                    required: "Please enter annual maintenance fees"
-                },
+//                annual_maintenance_fees: {
+//                    required: "Please enter annual maintenance fees"
+//                },
                 vacation_property_type: {
                     required: "Please select any option"
                 },
@@ -1111,9 +1152,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                 variable: {
                     required: "Please select any option"
                 },
-                exchange_timeshare: {
-                    required: "Please select any option"
-                },
+//                exchange_timeshare: {
+//                    required: "Please select any option"
+//                },
                 rental_price_negotiable: {
                     required: "Please select any option"
                 },
@@ -1127,9 +1168,9 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
                     required: "Please enter the year lease will expire",
                     maxlength: "Please enter not more than 4 numbers"
                 },
-                locations: {
-                    required: "Please enter the locations you want to go to"
-                },
+//                locations: {
+//                    required: "Please enter the locations you want to go to"
+//                },
                 owner_zip: {
                     required: "Please enter zip code"
                 },
@@ -1155,6 +1196,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
 
 </script>
 @if (config('access.captcha.registration'))
-{!! Captcha::script() !!}
+{!! NoCaptcha::renderJs('recaptchaCallback') !!}
 @endif
 @endsection

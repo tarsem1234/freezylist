@@ -2,7 +2,7 @@
 
 @section('title', app_name() . ' | Learning Center')
 @section('after-styles')
-{{ Html::style(mix('css/dashboard.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/dashboard.css')) }}" media="all">
 <style>#learning_center{ font-weight: bold;color: #000;}</style>
 @endsection 
 @section('content')
@@ -29,12 +29,12 @@
                             <div class="row"> 
                                 <div class="right-dashboard-div-text">
                                     <section v-if="!sessionCompleted">
-                                        <h4>Time To Review</h4>
+                                        <h4>Quick Review</h4>
                                         <hr class="lc_hr" />
                                         <div class="box-inner">
                                             <div class="description"><h4>@{{question.question}}</h4></div>
                                             <fieldset>
-                                                <legend>Answer</legend>
+                                                <legend>Select Your Response(s)</legend>
                                                 <ul class="q_options" v-bind:class="{'checkbox' : question.type=='checkbox'}">
                                                     <li v-for="(option, optionIndex) in question.options" v-bind:key="optionIndex"> 
                                                         <input 
@@ -58,11 +58,11 @@
                                     </section>
                                     <section v-else>
                                         <div class="btns-green-blue">
-                                            <div class="alert alert-success"><strong>Success:</strong> Session completed</div>
+                                            <div class="alert alert-success"><strong>Success:</strong> Your Session is Complete!</div>
                                             @if($isBonusSession)
-                                            <a href="{{route('frontend.learning.center')}}" class="btn btn-blue pull-right">Go Back</a>
+                                            <a href="{{route('frontend.learning.center')}}" class="btn btn-blue pull-right">Return</a>
                                             @else
-                                            <a href="{{route('frontend.learning.topic', $session->category_id)}}" class="btn btn-blue pull-right">Go Back</a>
+                                            <a href="{{route('frontend.learning.topic', $session->category_id)}}" class="btn btn-blue pull-right">Continue</a>
                                             @endif
                                         </div>
                                     </section>

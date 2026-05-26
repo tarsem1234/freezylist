@@ -4,7 +4,7 @@
 @section ('title', ('Search Map-List View'))
 
 @section('after-styles')
-{{ Html::style(mix('css/sale-rent-search.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/sale-rent-search.css')) }}" media="all">
 @endsection
 
 @section('content')
@@ -47,7 +47,7 @@
             <div class="col-sm-12 img-filter">
                 <img src="{{asset('/storage/site-images/filter.jpg')}}" alt="filter img" class="img-responsive">
             </div>
-            {{ Form::open(['route' => 'frontend.propertySearch', 'class' => 'form-horizontal', 'method'=>'get','id'=>'searchAction']) }}
+            {{ html()->form('GET', route('frontend.propertySearch'))->class('form-horizontal')->id('searchAction')->open() }}
             <div class="col-sm-12 form-search-property">
                 <div class="col-sm-12 nested-div">
                     <div class="col-sm-2 formItem">
@@ -78,7 +78,7 @@
                     <div class="col-sm-2 formItem">
                         <div class="formField">
                             <select class="form-control" name="radius" id="radius">
-                                <option value selected ="selected">Miles of zip</option>
+                                <option value selected ="selected">Miles of Zip</option>
                                 <option value="10">10 Miles</option>
                                 <option value="25">25 Miles</option>
                                 <option value="50">50 Miles</option>
@@ -246,7 +246,7 @@
                     <button type="submit" class="btn btn-search" id="search_loc">Search</button>
                 </div>
             </div>
-            {{ Form::close() }}
+            {{ html()->form()->close() }}
         </div>
         <div class="btn-clear-less-more-filetrs">
             <a class="btn btn-clear-filters">Clear Filters</a>
@@ -449,7 +449,7 @@
 @endif
 @endsection
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= config('settings.google_map_api_key') ?>"></script>
 <script>
     $(document).ready(function () {
 

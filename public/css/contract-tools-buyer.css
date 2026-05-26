@@ -29,6 +29,25 @@
 }
 
 /*end*/
+.contract-tools-seller-common .nested-div .add_Signer_tenant .btns-green-blue {
+  padding-top: 10px;
+  text-align: right;
+  margin-right: 0;
+  display: inline-block;
+  float: right !important;
+  margin-left: 15px;
+  /* float: right !important; */
+  /* margin-top: -42px; */
+}
+
+.add_Signer_tenant .add-signers {
+  margin-top: 80px;
+}
+
+.add_Signer_tenant #select-email-error {
+  margin-bottom: 0 !important;
+}
+
 /*purchase-sale-agreement-review-text */
 .purchase-sale-agreement-review .nested-div .heading-text h2, .ownership-interest-additional-required-signers .nested-div .heading-text h2 {
   line-height: 30px;

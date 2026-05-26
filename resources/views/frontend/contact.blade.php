@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section ('title', ('Contact Us'))
 @section('after-styles')
-{{ Html::style(mix('css/contact.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/contact.css')) }}" media="all">
 @endsection  
 @section('content')
 <style>
@@ -19,7 +19,64 @@
             </div>
         </div>
     </div>
-    <div class="container location">
+
+        <div class="container">
+            <div class="row">
+            <div class="col-md-12">
+                <div id="form_text_main">
+                    <div class="row">
+                        <div class="head-img">
+                        </div>
+                    </div>
+                    <h2>How can we help?</h2>
+                    
+                    </br>
+
+                    <div class="">
+                        {{ html()->form('POST', route('frontend.contact.send'))->class('form-horizontal')->open() }}
+                        <div class="form-group">
+                            <div class="col-md-4">
+                                {{ html()->text('name')->class('form-control')->required()->autofocus('autofocus')->placeholder(trans('validation.attributes.frontend.name')) }}
+                            </div><!--col-md-4-->
+                            <div class="col-md-4">
+                                {{ html()->email('email')->class('form-control')->attribute('required', 'required')->attribute('placeholder', trans('validation.attributes.frontend.email')) }}
+                            </div><!--col-md-4-->
+                            <div class="col-md-4">
+                                {{ html()->number('phone', '')->class('form-control')->attribute('min="0"', )->attribute('required', 'required')->attribute('placeholder', trans('validation.attributes.frontend.phone')) }}
+                            </div><!--col-md-4-->
+                        </div><!--form-group-->
+                        <div class="form-group address">               
+                            <div class="col-md-12">
+                                {{ html()->text('address')->class('form-control text-height')->required()->placeholder(trans('validation.attributes.frontend.address')) }}
+                            </div><!--col-md-12-->
+                        </div><!--form-group--> 
+                        <div class="form-group">               
+                            <div class="col-md-12">
+                                {{ html()->textarea('comment')->class('form-control text-height')->required()->placeholder(trans('validation.attributes.frontend.comment')) }}
+                            </div><!--col-md-12-->
+                        </div><!--form-group-->
+                        @if (config('access.captcha.registration'))
+                        <div class="form-group contact-captcha">
+                            <div class="col-md-4 col-md-offset-0">
+                                {!! NoCaptcha::display() !!}
+                                {{ html()->hidden('captcha_status', 'true') }}
+                            </div><!--col-md-6-->
+                            <div id="captchaError"></div>
+                        </div><!--form-group-->
+                        @endif
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                {{ html()->submit(trans('labels.frontend.contact.button'))->class('contact-button') }}
+                            </div><!--col-md-12-->
+                        </div><!--form-group-->
+                        {{ html()->form()->close() }}
+                    </div><!-- panel body -->
+                </div><!-- panel -->
+            </div><!-- col-md-12 -->
+        </div>
+        </div><!-- con-md-12 -->
+        
+            <div class="container location">
         <div class="row">
             <div class="col-sm-6 col-md-6">
                 <div class="left-div">             
@@ -41,60 +98,7 @@
             </div>    
         </div>
     </div>
-        <div class="container">
-            <div class="row">
-            <div class="col-md-12">
-                <div id="form_text_main">
-                    <div class="row">
-                        <div class="head-img">
-                        </div>
-                    </div>
-                    <h2>What can we help you with?</h2>
-                    <h6>Send an message</h6>
-                    <p> Save Money & Stress by Hiring a Broker & Listing "By Owner" Simultaneously With Freezylist! Our Owner Solutions Offer Powerful Simplicity, Confidence, and Complete Control.Realtors, Property Managers, Travel Agencies, Attorneys, and Contractors - Connect With Us</p>
-                    <div class="">
-                        {{ Form::open(['route' => 'frontend.contact.send', 'class' => 'form-horizontal']) }}
-                        <div class="form-group">
-                            <div class="col-md-4">
-                                {{ Form::text('name', null, ['class' => 'form-control', 'required' => 'required', 'autofocus' => 'autofocus', 'placeholder' => trans('validation.attributes.frontend.name')]) }}
-                            </div><!--col-md-4-->
-                            <div class="col-md-4">
-                                {{ Form::email('email', null, ['class' => 'form-control', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.email')]) }}
-                            </div><!--col-md-4-->
-                            <div class="col-md-4">
-                                {{ Form::number('phone', ' ', ['class' => 'form-control',  'min="0"', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.phone')]) }}
-                            </div><!--col-md-4-->
-                        </div><!--form-group-->
-                        <div class="form-group address">               
-                            <div class="col-md-12">
-                                {{ Form::text('address', null, ['class' => 'form-control text-height', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.address')]) }}
-                            </div><!--col-md-12-->
-                        </div><!--form-group--> 
-                        <div class="form-group">               
-                            <div class="col-md-12">
-                                {{ Form::textarea('comment', null, ['class' => 'form-control text-height', 'required' => 'required', 'placeholder' => trans('validation.attributes.frontend.comment')]) }}
-                            </div><!--col-md-12-->
-                        </div><!--form-group-->
-                        @if (config('access.captcha.registration'))
-                        <div class="form-group contact-captcha">
-                            <div class="col-md-4 col-md-offset-0">
-                                {!! Form::captcha('captcha', ['data-callback'=>'recaptcha_callback']) !!}
-                                {{ Form::hidden('captcha_status', 'true') }}
-                            </div><!--col-md-6-->
-                            <div id="captchaError"></div>
-                        </div><!--form-group-->
-                        @endif
-                        <div class="form-group">
-                            <div class="col-md-12">
-                                {{ Form::submit(trans('labels.frontend.contact.button'), ['class' => 'contact-button']) }}
-                            </div><!--col-md-12-->
-                        </div><!--form-group-->
-                        {{ Form::close() }}
-                    </div><!-- panel body -->
-                </div><!-- panel -->
-            </div><!-- col-md-12 -->
-        </div>
-        </div><!-- con-md-12 -->
+        
 </div>
 @endsection
 
@@ -150,7 +154,7 @@
     }
 </script>
 @if (config('access.captcha.registration'))
-{!! Captcha::script() !!}
+{!! NoCaptcha::renderJs('recaptcha_callback') !!}
 <script>
     function recaptcha_callback() {
         $('#captchaError').hide();

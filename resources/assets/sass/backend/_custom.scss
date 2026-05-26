@@ -239,3 +239,14 @@ table td.detail-max {
 .user-panel > .info {
     padding: 5px;
 }
+@media (min-width: 768px) and (max-width: 1100px)  {
+
+    #edit-add-pages .form-horizontal, #edit-add-pages .form-horizontal input, #create-edit-blog, #create-edit-blog input {
+        max-width: 870px;
+        width: 100%;
+    }   .container {
+    max-width: 750px !important;
+    width:100% !important;
+}
+
+}

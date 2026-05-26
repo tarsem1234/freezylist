@@ -1,7 +1,7 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Document Portal'))
 @section('after-styles')
-{{ Html::style(mix('css/forum.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/forum.css')) }}" media="all">
 <style>
     .back-button {
         position: absolute;
@@ -72,12 +72,12 @@
                                         <tr>
                                             <td>{{$index+1}}</td>
                                             <td class="blue-text">
-                                                <a href="{{asset('documents/'.$document->document)}}" target="blank">
+                                                <a href="{{url('/storage/documents/'.$document->document)}}" target="blank">
                                                     <h4>{{$document->document}}</h4>
                                                 </a>
                                             </td>
                                             <td>
-                                                <a href="{{asset('documents/'.$document->document)}}" download>
+                                                <a href="{{url('/storage/documents/'.$document->document)}}" download>
                                                     <h4>Download</h4>
                                                 </a>
                                             </td>

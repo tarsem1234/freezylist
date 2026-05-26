@@ -3,33 +3,25 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 
-class AddForeignKeysToCitiesTable extends Migration {
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('cities', function (Blueprint $table) {
+            $table->foreign('state_id', 'cities_ibfk_2')->references('id')->on('states')->onUpdate('RESTRICT')->onDelete('CASCADE');
+        });
+    }
 
-	/**
-	 * Run the migrations.
-	 *
-	 * @return void
-	 */
-	public function up()
-	{
-		Schema::table('cities', function(Blueprint $table)
-		{
-			$table->foreign('state_id', 'cities_ibfk_2')->references('id')->on('states')->onUpdate('RESTRICT')->onDelete('CASCADE');
-		});
-	}
-
-
-	/**
-	 * Reverse the migrations.
-	 *
-	 * @return void
-	 */
-	public function down()
-	{
-		Schema::table('cities', function(Blueprint $table)
-		{
-			$table->dropForeign('cities_ibfk_2');
-		});
-	}
-
-}
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('cities', function (Blueprint $table) {
+            $table->dropForeign('cities_ibfk_2');
+        });
+    }
+};

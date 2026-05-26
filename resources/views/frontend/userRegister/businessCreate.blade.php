@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section('title', app_name() . ' | Business User')
 @section('after-styles')
-{{ Html::style(mix('css/profile-edit.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/profile-edit.css')) }}" media="all">
 @endsection 
 @section('content')
 @if (count($errors->get('user_type')) > 0)
@@ -10,7 +10,7 @@
 </div>
 @endif
 <div class="register-page contact-page user login-page">   
-    <div class="content-wrapper">
+    <!--<div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
                 <div class="row">
@@ -20,17 +20,19 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>-->
     <div class="row">
         <div class="col-md-6 col-md-offset-3">
-            <div class="panel panel-default">
-                <!--<div class="panel-heading">Business User</div>-->
+            <!--<div class="panel panel-default">
+                <div class="panel-heading">Business User</div>-->
+            <div class="panel panel-default1">
+                <div class="panel-heading"><span class="black-text">Register Your Business</span></div>    
                 <div class="">
-                    {{ Form::open(['route' => 'frontend.userStore', 'class' => 'form-horizontal']) }}
-                    {{ Form::hidden('user_type', config('constant.user_type.2')) }}
+                    {{ html()->form('POST', route('frontend.userStore'))->class('form-horizontal')->open() }}
+                    {{ html()->hidden('user_type', config('constant.user_type.2')) }}
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('company_name', null, ['class' => 'form-control',  'autofocus' => 'autofocus', 'placeholder' => 'Company Name', 'required'=>true ]) }}
+                            {{ html()->text('company_name')->class('form-control')->autofocus('autofocus')->placeholder('Company Name')->required() }}
                             @if(count($errors->get('company_name')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('company_name'))}}</span>
                             @endif
@@ -42,9 +44,9 @@
                             <?php if (isset($business)) { ?>
                                 <input type="hidden" name="savedTime" value="{{ $business->created_at }}">
                                 <input type="hidden" name="code" value="{{ $business->confirmation_code }}">
-                                {{ Form::email('email', $business->email, ['class' => 'form-control','readonly', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
+                                {{ html()->email('email', $business->email)->class('form-control')->attribute('readonly', )->attribute('placeholder', trans('validation.attributes.frontend.email'))->attribute('required', true) }}
                             <?php } else { ?>
-                                {{ Form::email('email', null, ['class' => 'form-control', 'placeholder' => trans('validation.attributes.frontend.email'), 'required'=>true ]) }}
+                                {{ html()->email('email')->class('form-control')->attribute('placeholder', trans('validation.attributes.frontend.email'))->attribute('required', true) }}
                             <?php } ?>
 
                             @if(count($errors->get('email')) > 0)
@@ -54,7 +56,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::password('password', ['class' => 'form-control', 'id'=> 'business_password' , 'placeholder' => 'Password', 'required'=>true ]) }}
+                            {{ html()->password('password')->class('form-control')->id('business_password')->attribute('placeholder', 'Password')->attribute('required', true) }}
                             @if(count($errors->get('password')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('password'))}}</span>
                             @endif
@@ -62,7 +64,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::password('password_confirmation', ['class' => 'form-control', 'placeholder' => 'Verify Password', 'required'=>true ]) }}
+                            {{ html()->password('password_confirmation')->class('form-control')->attribute('placeholder', 'Verify Password')->attribute('required', true) }}
                             @if(count($errors->get('password_confirmation')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('password_confirmation'))}}</span>
                             @endif
@@ -70,13 +72,13 @@
                     </div><!--form-group-->
                      <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('', '', ['id' => 'postal_code', 'class' => 'form-control', 'placeholder' => 'Select Address' ]) }}
+                            {{ html()->text('', '')->id('postal_code')->class('form-control')->placeholder('Select Address') }}
                           
                         </div><!--col-md-6-->
                     </div>
                   <div class="form-group old_zipcode">
                         <div class="col-md-12">
-                            {{ Form::text('zip_code', !empty($user->zip_code)?$user->zip_code:'', ['id' => 'zip_code', 'class' => 'form-control', 'placeholder' => 'Zip Code', 'required'=>true,'readonly'=>true]) }}
+                            {{ html()->text('zip_code', !empty($user->zip_code) ? $user->zip_code : '')->id('zip_code')->class('form-control')->placeholder('Zip Code')->required()->isReadonly() }}
                             @if(count($errors->get('zip_code')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('zip_code'))}}</span>
                             @endif
@@ -107,7 +109,7 @@
                             else
                             $state = ''; 
                             @endphp
-                            {{ Form::text('state_disabled', $state, ['id' => 'state_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'State', 'required'=>true,'disabled']) }}
+                            {{ html()->text('state_disabled', $state)->id('state_disabled')->class('form-control not-allow')->placeholder('State')->required()->disabled() }}
                             <input type="hidden" name="state" value="{{$state}}" id="state">
                             @if(count($errors->get('state')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('state'))}}</span>
@@ -117,7 +119,7 @@
                     <div class="form-group">
                         <div class="col-md-12">
                             <div class="select formField">
-                                <input type="hidden" id="custom_county" value="{{!empty($user->county)?$user->county:old('county')?old('county'):''}}">
+                                <input type="hidden" id="custom_county" value="{{ !empty($user->county) ? $user->county : (old('county') ?? '') }}">
                                 <select id="county" class="form-control" name="county" data-get_counties="{{route('frontend.getCounties')}}" required="true">
 
                                     @if(!empty(old('county')))
@@ -145,7 +147,7 @@
                     @endphp
                     <div class="form-group old_city">
                         <div class="col-md-12">
-                            {{ Form::text('city_disabled', $city, ['id' => 'city_disabled', 'class' => 'form-control not-allow', 'placeholder' => 'City', 'required'=>true,'disabled']) }}
+                            {{ html()->text('city_disabled', $city)->id('city_disabled')->class('form-control not-allow')->placeholder('City')->required()->disabled() }}
                             <input type="hidden" name="city" id="city" value="{{$city}}">
                             @if(count($errors->get('city')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('city'))}}</span>
@@ -171,7 +173,7 @@
                     </div>
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::textarea('company_address', null, ['id'=>'address', 'class' => 'form-control text-height', 'placeholder' => 'Company Address', 'rows' => 2, 'required'=>true]) }}
+                            {{ html()->textarea('company_address')->id('address')->class('form-control text-height')->placeholder('Company Address')->rows(2)->required() }}
                             @if(count($errors->get('company_address')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('company_address'))}}</span>
                             @endif
@@ -179,7 +181,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::number('phone_no', '', ['class' => 'form-control', 'placeholder' => 'Phone No', 'required'=>true ]) }}
+                            {{ html()->number('phone_no', '')->class('form-control')->attribute('placeholder', 'Phone No')->attribute('required', true) }}
                             @if(count($errors->get('phone_no')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('phone_no'))}}</span>
                             @endif
@@ -187,7 +189,7 @@
                     </div><!--form-group-->
                     <div class="form-group">
                         <div class="col-md-12">
-                            {{ Form::text('company_website', null, ['class' => 'form-control website-url', 'placeholder' => 'COMPANY WEBSITE e.g: www.freezylist.com', 'required'=>true]) }}
+                            {{ html()->text('company_website')->class('form-control website-url')->placeholder('COMPANY WEBSITE e.g: www.freezylist.com')->required() }}
                             @if(count($errors->get('company_website')) > 0)
                             <span class="text text-danger">{{implode('<br>', $errors->get('company_website'))}}</span>
                             @endif
@@ -240,8 +242,8 @@
                     @if (config('access.captcha.registration'))
                     <div class="form-group user-captcha">
                         <div class="col-md-4 col-md-offset-0">
-                            {!! Form::captcha('captcha', ['data-callback'=>'recaptcha_callback']) !!}
-                            {{ Form::hidden('captcha_status', 'true') }}
+                            {!! NoCaptcha::display() !!}
+                            {{ html()->hidden('captcha_status', 'true') }}
                         </div><!--col-md-6-->
                         <div id="captchaError"></div>
                     </div><!--form-group-->
@@ -251,7 +253,7 @@
                             <input type="submit" class="btn btn-default button btn-blue  mr-top" name="submit" id="inputbutton" value="Sign Up">
                         </div>
                     </div>
-                    {{ Form::close() }}
+                    {{ html()->form()->close() }}
                 </div><!-- panel body -->
             </div><!-- panel -->
         </div><!-- col-md-12 -->
@@ -259,7 +261,7 @@
 </div><!-- row -->
 @endsection
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>&libraries=places" type="text/javascript"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= config('settings.google_map_api_key') ?>&libraries=places" type="text/javascript"></script>
 @section('after-scripts')
 <script>
 //var getIndustryService = "{{ route('frontend.businessCreate') }}";
@@ -565,7 +567,7 @@ $('#select2-county-container').html(custom_county);
 });
 </script>
 @if (config('access.captcha.registration'))
-{!! Captcha::script() !!}
+{!! NoCaptcha::renderJs('recaptcha_callback') !!}
 <script>
     function recaptcha_callback() {
         $('#captchaError').hide();

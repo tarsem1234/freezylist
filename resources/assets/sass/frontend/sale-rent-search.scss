@@ -1088,8 +1088,8 @@ body {
                                     font-size: 13px;
                                     font-weight: 500;
                                     line-height: 23px;
-                                    padding: 8px 35.5px;
-                                    border:1px solid #096aa9;
+                                    padding: 8px 36px;
+                                    border:0px solid #096aa9;
                                 }
                                 a:hover {
                                     background-color: #096aa9;
@@ -2057,6 +2057,11 @@ body {
         margin-bottom:40px;
     }
 }
+@media screen and (min-width: 1200px) {
+  .map-view .house-images-row .nested-divs .images {
+        width: 49%;
+    }
+}
 /*end*/
 
 /*Static CSS Start*/
@@ -2068,6 +2073,10 @@ body {
 	background: -webkit-gradient(linear, left top, left bottom, from(transparent), to(rgba(0, 0, 0, .7)));
 	background: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, .7));
 }
+.list-view .properties-for-rent-row .nested-div img {
+    width: 100%;
+}
+
 /*.owl-carousel{
     .owl-item img {
         height: 260px;

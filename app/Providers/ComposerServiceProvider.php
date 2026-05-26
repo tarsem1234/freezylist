@@ -2,10 +2,10 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\View;
-use App\Http\Composers\GlobalComposer;
-use Illuminate\Support\ServiceProvider;
 use App\Http\Composers\Backend\SidebarComposer;
+use App\Http\Composers\GlobalComposer;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 
 /**
  * Class ComposerServiceProvider.
@@ -14,10 +14,8 @@ class ComposerServiceProvider extends ServiceProvider
 {
     /**
      * Register bindings in the container.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         /*
          * Global
@@ -42,10 +40,8 @@ class ComposerServiceProvider extends ServiceProvider
 
     /**
      * Register the service provider.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
         //
     }

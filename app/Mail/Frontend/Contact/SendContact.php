@@ -2,9 +2,9 @@
 
 namespace App\Mail\Frontend\Contact;
 
+use App\Http\Requests\Request;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
-use App\Http\Requests\Request;
 use Illuminate\Queue\SerializesModels;
 
 /**
@@ -21,8 +21,6 @@ class SendContact extends Mailable
 
     /**
      * SendContact constructor.
-     *
-     * @param Request $request
      */
     public function __construct(Request $request)
     {
@@ -31,12 +29,10 @@ class SendContact extends Mailable
 
     /**
      * Build the message.
-     *
-     * @return $this
      */
-    public function build()
+    public function build(): static
     {
-        return $this->to(env('CONTACT_MAIL_ADDRESS'), config('mail.from.name'))
+        return $this->to(config('settings.contact_mail_address'), config('mail.from.name'))
             ->view('frontend.mail.contact')
             ->text('frontend.mail.contact-text')
             ->subject(trans('strings.emails.contact.subject', ['app_name' => app_name()]))

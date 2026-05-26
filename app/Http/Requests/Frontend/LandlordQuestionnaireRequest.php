@@ -7,23 +7,18 @@ use Illuminate\Validation\Rule;
 
 class LandlordQuestionnaireRequest extends Request
 {
-
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize()
+    public function authorize(): bool
     {
         return true;
     }
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
-    public function rules()
+    public function rules(): array
     {
         $sellerAware = [1, 2];
         $rules = [
@@ -32,7 +27,7 @@ class LandlordQuestionnaireRequest extends Request
                 'required',
                 Rule::in($sellerAware),
             ],
-//            'property_vacant_date' => 'required|date',
+            //            'property_vacant_date' => 'required|date',
             'require_cosigner' => [
                 'required',
                 Rule::in($sellerAware),
@@ -42,29 +37,29 @@ class LandlordQuestionnaireRequest extends Request
                 Rule::in($sellerAware),
             ],
         ];
-            if ($this->pets_welcome == config('constant.inve rse_yes_no.Yes')) {
-                $rules += [
-                    'non_refundable_pet_deposit' => 'numeric',
-                ];
-            }
-            if ($this->joint_cowners == config('constant.inverse_yes_no.Yes')) {
-                $rules += [
-                    'select_email.*' => 'required|email',
-                ];
-            }
+        if ($this->pets_welcome == config('constant.inve rse_yes_no.Yes')) {
+            $rules += [
+                'non_refundable_pet_deposit' => 'numeric',
+            ];
+        }
+        if ($this->joint_cowners == config('constant.inverse_yes_no.Yes')) {
+            $rules += [
+                'select_email.*' => 'required|email',
+            ];
+        }
 
         return $rules;
     }
 
-    public function messages()
+    public function messages(): array
     {
         return [];
     }
 
-//    public function all()
-//    {
-//        $data = parent::all();
-//
-//        return $data;
-//    }
+    //    public function all()
+    //    {
+    //        $data = parent::all();
+    //
+    //        return $data;
+    //    }
 }

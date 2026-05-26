@@ -2,23 +2,17 @@
 
 namespace App\Repositories\Backend\History;
 
+use App\Exceptions\GeneralException;
 use App\Models\History\History;
 use App\Models\History\HistoryType;
-use App\Exceptions\GeneralException;
 
 /**
  * Class EloquentHistoryRepository.
  */
 class EloquentHistoryRepository implements HistoryContract
 {
-    /**
-     * @var
-     */
     public $type;
 
-    /**
-     * @var
-     */
     public $text;
 
     /**
@@ -51,12 +45,9 @@ class EloquentHistoryRepository implements HistoryContract
     private $paginationType = 'simplePaginate';
 
     /**
-     * @param $type
-     *
-     * @return $this
      * @throws GeneralException
      */
-    public function withType($type)
+    public function withType($type): static
     {
         //Type can be id or name
         if (is_numeric($type)) {
@@ -73,12 +64,9 @@ class EloquentHistoryRepository implements HistoryContract
     }
 
     /**
-     * @param $text
-     *
-     * @return $this
      * @throws GeneralException
      */
-    public function withText($text)
+    public function withText($text): static
     {
         if (strlen($text)) {
             $this->text = $text;
@@ -89,48 +77,28 @@ class EloquentHistoryRepository implements HistoryContract
         return $this;
     }
 
-    /**
-     * @param $entity_id
-     *
-     * @return $this
-     */
-    public function withEntity($entity_id)
+    public function withEntity($entity_id): static
     {
         $this->entity_id = $entity_id;
 
         return $this;
     }
 
-    /**
-     * @param $icon
-     *
-     * @return $this
-     */
-    public function withIcon($icon)
+    public function withIcon($icon): static
     {
         $this->icon = $icon;
 
         return $this;
     }
 
-    /**
-     * @param $class
-     *
-     * @return $this
-     */
-    public function withClass($class)
+    public function withClass($class): static
     {
         $this->class = $class;
 
         return $this;
     }
 
-    /**
-     * @param $assets
-     *
-     * @return $this
-     */
-    public function withAssets($assets)
+    public function withAssets($assets): static
     {
         $this->assets = is_array($assets) && count($assets) ? json_encode($assets) : null;
 
@@ -143,13 +111,13 @@ class EloquentHistoryRepository implements HistoryContract
     public function log()
     {
         return History::create([
-            'type_id'   => $this->type->id,
-            'user_id'   => access()->id(),
+            'type_id' => $this->type->id,
+            'user_id' => access()->id(),
             'entity_id' => $this->entity_id,
-            'icon'      => $this->icon,
-            'class'     => $this->class,
-            'text'      => $this->text,
-            'assets'    => $this->assets,
+            'icon' => $this->icon,
+            'class' => $this->class,
+            'text' => $this->text,
+            'assets' => $this->assets,
         ]);
     }
 
@@ -166,10 +134,7 @@ class EloquentHistoryRepository implements HistoryContract
     }
 
     /**
-     * @param null $limit
-     * @param bool $paginate
-     * @param int  $pagination
-     *
+     * @param  null  $limit
      * @return string|\Symfony\Component\Translation\TranslatorInterface
      */
     public function render($limit = null, $paginate = true, $pagination = 10)
@@ -184,11 +149,7 @@ class EloquentHistoryRepository implements HistoryContract
     }
 
     /**
-     * @param $type
-     * @param null $limit
-     * @param bool $paginate
-     * @param int  $pagination
-     *
+     * @param  null  $limit
      * @return string|\Symfony\Component\Translation\TranslatorInterface
      */
     public function renderType($type, $limit = null, $paginate = true, $pagination = 10)
@@ -204,12 +165,7 @@ class EloquentHistoryRepository implements HistoryContract
     }
 
     /**
-     * @param $type
-     * @param $entity_id
-     * @param null $limit
-     * @param bool $paginate
-     * @param int  $pagination
-     *
+     * @param  null  $limit
      * @return string|\Symfony\Component\Translation\TranslatorInterface
      */
     public function renderEntity($type, $entity_id, $limit = null, $paginate = true, $pagination = 10)
@@ -225,87 +181,76 @@ class EloquentHistoryRepository implements HistoryContract
     }
 
     /**
-     * @param $text
-     * @param bool $assets
-     *
      * @return mixed|string
      */
     public function renderDescription($text, $assets = false)
     {
         $assets = json_decode($assets, true);
         $count = 1;
-        $asset_count = count($assets) + 1;
 
-        if (count($assets)) {
-            foreach ($assets as $name => $values) {
-                $key = explode('_', $name)[0];
-                $type = explode('_', $name)[1];
+        if ($assets != null) {
+            $asset_count = count($assets) + 1;
+            if (count($assets)) {
+                foreach ($assets as $name => $values) {
+                    $key = explode('_', $name)[0];
+                    $type = explode('_', $name)[1];
 
-                switch ($type) {
-                    case 'link':
-                        if (is_array($values)) {
-                            switch (count($values)) {
-                                case 1:
-                                    $text = str_replace('{'.$key.'}', link_to_route($values[0], $values[0]), $text);
-                                break;
+                    switch ($type) {
+                        case 'link':
+                            if (is_array($values)) {
+                                switch (count($values)) {
+                                    case 1:
+                                        $text = str_replace('{'.$key.'}', route($values[0], $values[0]), $text);
+                                        break;
 
-                                case 2:
-                                    $text = str_replace('{'.$key.'}', link_to_route($values[0], $values[1]), $text);
-                                break;
+                                    case 2:
+                                        $text = str_replace('{'.$key.'}', route($values[0], $values[1]), $text);
+                                        break;
 
-                                case 3:
-                                    $text = str_replace('{'.$key.'}', link_to_route($values[0], $values[1], $values[2]), $text);
-                                break;
+                                    case 3:
+                                        // dd($values[2]);
+                                        $text = str_replace('{'.$key.'}', route($values[0], $values[2]), $text);
+                                        break;
 
-                                case 4:
-                                    $text = str_replace('{'.$key.'}', link_to_route($values[0], $values[1], $values[2], $values[3]), $text);
-                                break;
+                                    case 4:
+                                        $text = str_replace('{'.$key.'}', route($values[0], $values[2], $values[3]), $text);
+                                        break;
+                                }
+                            } else {
+                                //Normal url
+                                $text = str_replace('{'.$key.'}', link_to($values, $values), $text);
                             }
-                        } else {
-                            //Normal url
-                            $text = str_replace('{'.$key.'}', link_to($values, $values), $text);
-                        }
 
-                    break;
+                            break;
 
-                    case 'string':
-                        $text = str_replace('{'.$key.'}', $values, $text);
-                    break;
+                        case 'string':
+                            $text = str_replace('{'.$key.'}', $values, $text);
+                            break;
+                    }
+
+                    $count++;
                 }
-
-                $count++;
             }
-        }
 
-        if ($asset_count == $count) {
-            //Evaluate all trans functions as PHP
-            //We don't want to use eval() for security reasons so we're explicitly converting trans cases
-            return preg_replace_callback('/trans\(\"([^"]+)\"\)/', function ($matches) {
-                return trans($matches[1]);
-            }, $text);
+            if ($asset_count == $count) {
+                //Evaluate all trans functions as PHP
+                //We don't want to use eval() for security reasons so we're explicitly converting trans cases
+                return preg_replace_callback('/trans\(\"([^"]+)\"\)/', function ($matches) {
+                    return trans($matches[1]);
+                }, $text);
+            }
         }
 
         return '';
     }
 
-    /**
-     * @param $history
-     * @param bool $paginate
-     *
-     * @return string
-     */
-    public function buildList($history, $paginate = true)
+    public function buildList($history, $paginate = true): string
     {
         return view('backend.history.partials.list', ['history' => $history, 'paginate' => $paginate])
             ->render();
     }
 
     /**
-     * @param $query
-     * @param $limit
-     * @param $paginate
-     * @param $pagination
-     *
      * @return mixed
      */
     public function buildPagination($query, $limit, $paginate, $pagination)
@@ -322,9 +267,6 @@ class EloquentHistoryRepository implements HistoryContract
     }
 
     /**
-     * @param $query
-     * @param $type
-     *
      * @return mixed
      */
     private function checkType($query, $type)

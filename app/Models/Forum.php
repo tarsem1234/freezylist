@@ -3,34 +3,33 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Forum extends Model
 {
-
     use SoftDeletes;
-    protected $table = "forums";
-    protected $dates = ['deleted_at'];
 
-    public function replies()
+    public function replies(): HasMany
     {
-        return $this->hasMany('App\Models\ForumReply');
+        return $this->hasMany(\App\Models\ForumReply::class);
     }
 
-    public function user()
+    public function user(): BelongsTo
     {
-        return $this->belongsTo('App\Models\Access\User\User');
+        return $this->belongsTo(\App\Models\Access\User\User::class);
     }
 
-    public function forumViews()
+    public function forumViews(): HasMany
     {
-        return $this->hasMany('App\Models\ForumView');
+        return $this->hasMany(\App\Models\ForumView::class);
     }
 
-    public function totalViews()
+    public function totalViews(): HasMany
     {
-        return $this->hasMany('App\Models\ForumView')
-                ->selectRaw('SUM(views) as total,forum_id')
-                ->groupBy('forum_id');
+        return $this->hasMany(\App\Models\ForumView::class)
+            ->selectRaw('SUM(views) as total,forum_id')
+            ->groupBy('forum_id');
     }
 }

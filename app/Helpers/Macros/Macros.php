@@ -2,13 +2,13 @@
 
 namespace App\Helpers\Macros;
 
-use Collective\Html\FormBuilder;
 use App\Helpers\Macros\Traits\Dropdowns;
+use Spatie\Html\Html;
 
 /**
  * Class Macros.
  */
-class Macros extends FormBuilder
+class Macros extends Html
 {
     use Dropdowns;
 }

@@ -1,21 +1,22 @@
 @extends('frontend.layouts.app')
 @section ('title', ('Blog-Single'))
 @section('after-styles')
-{{ Html::style(mix('css/blog-single.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/blog-single.css')) }}" media="all">
 @endsection 
 @section('content')
 <div class="contact-page blog-page blog-single-page blog-bg"> 
-    <div class="content-wrapper">
+    <!--<div class="content-wrapper">
         <div class="row">
             <div class="col-md-12">
-                <div class="row">
+                <!--<div class="row">
                     <div class="contact-banner">
                         <div class="text">Blog</div>
-                    </div><!--content-banner-->
+                    </div><!--content-banner
                 </div>
-            </div><!--coi-12-->
-        </div><!--row-->
+            </div><!--coi-12--
+        </div><!--row--
     </div><!--content-wrapper-->
+    </br>
     <div class="blog-pics comment-page">
         <div class="container">
             <div class="row">                
@@ -58,15 +59,15 @@
                                     </div>
                                     @endforeach
                                 <?php } ?>
-                                @if(!Auth::check())
+                                @guest
                                 <a class="click-button" href="{{route('frontend.auth.login')}}">What's on your mind<span class="text">must be signed in to comment. <span class="blue-text">Click Here to Login/Create a Free Account.</span></span></a>
-                                @endif
+                                @endguest
                             </div>
-                            @if(Auth::check())
+                            @auth
                             <div id="form_text_main">                   
                                 <div class="form-group">                                         
                                     <h4 class="chat-text">What's on your mind?</h4>
-                                    {{ Form::open(['route' => ['frontend.user.storeComment'], 'class' => 'form-horizontal', 'role' => 'form', 'method' => 'post']) }}
+                                    {{ html()->form('POST', route('frontend.user.storeComment', ))->class('form-horizontal')->attribute('role', 'form')->open() }}
                                     <textarea class="form-control" required="required" placeholder="Comment" name="comment" cols="50" rows="10" data-msg-required="Please leave your comment" value="{{old('comment')}}"></textarea>
                                     <span class="text text-danger">{{$errors->first('comment')}} </span>
                                     
@@ -76,10 +77,10 @@
                                         <input class="btn button btn-green" type="submit" value="Submit"/>
                                         <a class="btn button btn-blue" href="{{ route('frontend.blogs') }}">Back</a>
                                     </div>
-                                    {{ Form::close()}}
+                                    {{ html()->form()->close() }}
                                 </div>                           
                             </div>
-                            @endif 
+                            @endauth 
                         </div><!--blog-text-->    
                     </div><!--blog-box-->
                 </div><!--col-6-->

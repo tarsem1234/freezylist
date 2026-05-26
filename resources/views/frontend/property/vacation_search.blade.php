@@ -1,13 +1,13 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Vacation Rental'))
 @section('after-styles')
-{{ Html::style(mix('css/vacation-search.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/vacation-search.css')) }}" media="all">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/css/datepicker.css" rel="stylesheet" type="text/css" />
 <link rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css" />
 @endsection
 @section('content')
 <div class="vacation-rental">
-    {{ Form::open(['route' => 'frontend.vacationSearching', 'class' => 'form-horizontal', 'method'=>'get','id'=>'vacSearch' ]) }}
+    {{ html()->form('GET', route('frontend.vacationSearching'))->class('form-horizontal')->id('vacSearch')->open() }}
     <div class="search-property-row">
         <div class="container nested-div">
             <div class="row bg-white">
@@ -248,7 +248,7 @@
             </div>
         </div>
     </div>
-    {{ Form::close() }}
+    {{ html()->form()->close() }}
 </div>
 <?php if(isset($search)){ ?>
 <div class="container">
@@ -279,7 +279,7 @@
                 <div class="col-sm-12 col-xs-12 adress-home-type">
                     <ul>
                         <div class="left-text">
-                            <li class="address">$ {{ $srch->price??"NA" }}</li>
+                            <li class="address"><span class="money">{{ $srch->price??"NA" }}</span></li>
                             <li class="address">{{ $srch->property_name??"NA" }}</li>
                             <li class="address"><?php echo findCountry($srch->country_id); ?></li>
                         </div>
@@ -389,7 +389,7 @@
                                         <p>For Rent</p>
                                     </div>
                                     <div class="col-lg-6 col-md-12 col-sm-12 col-xs-6 list-price">
-                                        <p>$&nbsp;{{$srch->price??"NA"}}</p>
+                                        <p><span class="money">${{$srch->price??"NA"}}</span></p>
                                     </div>
                                 </div>
                             </div>
@@ -460,12 +460,13 @@
 
 @endsection
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= config('settings.google_map_api_key') ?>"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.15.1/moment.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.3.0/js/bootstrap-datepicker.js"></script>
-<script src="https://cdn.rawgit.com/googlemaps/v3-utility-library/master/infobox/src/infobox.js" type="text/javascript"></script>
-<script src="https://googlemaps.github.io/js-marker-clusterer/examples/data.json"></script>
-<script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>
+<!--<script src="https://cdn.rawgit.com/googlemaps/v3-utility-library/master/infobox/src/infobox.js" type="text/javascript"></script>-->
+<!--<script src="https://googlemaps.github.io/js-marker-clusterer/examples/data.json"></script>-->
+<script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js"></script>
+<!--<script src="https://googlemaps.github.io/js-marker-clusterer/src/markerclusterer.js"></script>-->
 <script>
 $(document).ready(function () {
     <?php if(isset($search)) { ?>
@@ -510,20 +511,13 @@ $(document).ready(function () {
             });
         });
         
-        var infobox = new InfoBox({
-            disableAutoPan: false,
-            maxWidth: 202,
-            pixelOffset: new google.maps.Size(-101, -285),
-            zIndex: null,
+        var infobox = new google.maps.InfoWindow({
+            maxWidth: 250,
             boxStyle: {
                 opacity: 1,
                 width: "202px",
                 height: "245px"
             },
-            closeBoxMargin: "28px 26px 0px 0px",
-            closeBoxURL: "",
-            infoBoxClearance: new google.maps.Size(1, 1),
-            pane: "floatPane",
             enableEventPropagation: false
         });
 
@@ -539,7 +533,8 @@ $(document).ready(function () {
                             '<img src="{{ asset("storage/site-images/no_image_available.jpg") }}">' +
                         <?php } ?>
                         '<div class="propBg">' +
-                        '<div class="propPrice"> $ ' + {{ $srch->price??"" }} + '</div>' +
+                         '<div class="propPrice"> $ {{number_format(round($srch->price))??"NA"}}</div>' +
+                       
                         '<div class="propType">{{isset($srch->architechture->home_type) ? config('constant.home_type.'.$srch->architechture->home_type):"NA"}}</div>'+
                         '</div>' +
                         '</div>' +
@@ -556,7 +551,7 @@ $(document).ready(function () {
                         '</ul>' +
                         '<div class="clearfix"></div>' +
                         '<div class="infoButtons btns-green-blue">' +
-                        '<a class="btn btn-sm closeInfo btn-blue" onclick="hideInfoBox({{$srch->id}})">Close</a>' +
+                        // '<a class="btn btn-sm closeInfo btn-blue" onclick="hideInfoBox({{$srch->id}})">Close</a>' +
                         '<a href="{{ route('frontend.propertyDetails',$srch->id)  }}" class="btn btn-sm btn-green viewInfo">View</a>' +
                         '</div>' +
                         '</div>';
@@ -583,8 +578,8 @@ $(document).ready(function () {
         }
         
         markerClusterer = new MarkerClusterer(map, markerArray, {
-            maxZoom: 6,
-            imagePath: 'https://googlemaps.github.io/js-marker-clusterer/images/m'
+            maxZoom: 7,
+            imagePath: 'https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/m'
         });
         
         $('.images').hover(
@@ -965,6 +960,7 @@ function hideInfoBox(id){
     $('#infobox-'+id).hide();
     $('#infobox-'+id).parent('.infoBox').hide();
 }
+ $('.money').mask('000,000,000,000,000', {reverse: true});
 
 </script>
 

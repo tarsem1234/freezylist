@@ -119,6 +119,7 @@ $(document).on('click', '.more-button', function (e) {
 $(document).ready(function () {
     // for detecting chrome browser of mac
     if (navigator.userAgent.indexOf('Mac OS X') != -1) {
+        $('body').addClass('mac-custom-chrome');
         if (/chrome/.test(navigator.userAgent.toLowerCase())) {
             $('body').addClass('mac-chrome');
         }
@@ -207,7 +208,8 @@ google.maps.event.addDomListener(window, 'load', function () {
             $('#townhouse').val('');
             var place = places.getPlace();
             var address = place.formatted_address;
-            console.log('get' + address);
+            var street_address = '';
+            var route_address = '';
             var latitude = place.geometry.location.lat();
             var longitude = place.geometry.location.lng();
             var mesg = "Address: " + address;
@@ -238,11 +240,19 @@ google.maps.event.addDomListener(window, 'load', function () {
                         countyName = component.long_name;
                         //                        $('#county').val(component.long_name);
                     }
-                    if (type == 'street_number') {
-                        document.getElementById('street_address').value = place.address_components[1]['long_name'];
-                    }
                     if (type == 'route') {
-                        document.getElementById('townhouse').value = place.address_components[0]['long_name'];
+                        route_address += component.long_name;
+                    }
+
+                    if (type == 'street_number') {
+                        street_address += component.long_name;
+                    }
+                    if (route_address != '' && street_address != '') {
+                        document.getElementById('street_address').value = street_address + " " + route_address;
+                    } else if (street_address != '') {
+                        document.getElementById('street_address').value = street_address;
+                    } else if (route_address != '') {
+                        document.getElementById('street_address').value = route_address;
                     }
                 });
             });

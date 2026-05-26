@@ -2,10 +2,10 @@
 
 use App\Models\Access\Role\Role;
 use App\Models\Access\User\User;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Artisan;
-use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class TestCase.
@@ -21,34 +21,16 @@ abstract class TestCase extends Illuminate\Foundation\Testing\TestCase
      */
     protected $baseUrl = 'http://l5boilerplate.dev';
 
-    /**
-     * @var
-     */
     protected $admin;
 
-    /**
-     * @var
-     */
     protected $executive;
 
-    /**
-     * @var
-     */
     protected $user;
 
-    /**
-     * @var
-     */
     protected $adminRole;
 
-    /**
-     * @var
-     */
     protected $executiveRole;
 
-    /**
-     * @var
-     */
     protected $userRole;
 
     /**
@@ -68,7 +50,7 @@ abstract class TestCase extends Illuminate\Foundation\Testing\TestCase
     /**
      * Set up tests.
      */
-    public function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -90,7 +72,7 @@ abstract class TestCase extends Illuminate\Foundation\Testing\TestCase
         $this->userRole = Role::find(3);
     }
 
-    public function tearDown()
+    protected function tearDown(): void
     {
         $this->beforeApplicationDestroyed(function () {
             DB::disconnect();

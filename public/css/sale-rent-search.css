@@ -392,7 +392,6 @@ body {
 
 .contact-page .contact-button {
   margin: 50px auto;
-  text-align: center;
   border-radius: 20px  !important;
   border: 1px solid #25bbe2;
   background: #25bbe2;
@@ -401,7 +400,7 @@ body {
   display: block;
   font-size: 14px;
   font-weight: 400;
-  padding: 8px 27px  !important;
+  padding: 10px 46px  !important;
   color: #fff;
 }
 
@@ -1300,6 +1299,9 @@ body {
     min-width: 46% !important;
     margin: 1% !important;
   }
+  .modal .modal-body .list-seller-form textarea.message-seller {
+    width: 100% !important;
+  }
 }
 
 @media screen and (max-width: 500px) {
@@ -1588,6 +1590,11 @@ body {
   }
 }
 
+@media screen and (min-width: 1200px) {
+  .map-view .house-images-row .nested-divs .images {
+        width: 49%;
+    }
+}
 @media screen and (max-width: 767px) {
   .map-view {
     padding-bottom: 0px;
@@ -1948,7 +1955,7 @@ body {
   font-weight: 500;
   line-height: 23px;
   padding: 8px 35.5px;
-  border: 1px solid #096aa9;
+  border: 0px solid #096aa9;
 }
 
 .list-view .properties-for-rent-row .container .row .right-div .nested-div .buyers-div .btn-more-info a:hover, .list-view .properties-for-rent-row .container .row .right-div .nested-div .sellers-div .btn-more-info a:hover {
@@ -1961,7 +1968,6 @@ body {
   text-align: center;
   background-color: #bfbfbf;
   opacity: 0.5;
-  margin-right: 35px;
   padding: 18px 0px;
   top: 45%;
 }
@@ -2001,7 +2007,7 @@ body {
 
 .list-view .properties-for-rent-row .container .row .right-div .nested-div .bg-blue p {
   color: #ffffff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 18px;
   margin-bottom: 0;
@@ -2027,8 +2033,8 @@ body {
     font-size: 30px;
   }
   .list-view .properties-for-rent-row .container .row .right-div .nested-div .buyers-div p {
-    font-size: 20px;
-    margin: 20px 0;
+    font-size: 18px;
+    margin: 10px 0;
   }
   .list-view .properties-for-rent-row .container .row .right-div .nested-div .buyers-div .btn-more-info a {
     padding: 4px 23px;
@@ -2864,6 +2870,10 @@ body {
   background: -webkit-gradient(linear, left top, left bottom, color-stop(0, transparent), to(rgba(0, 0, 0, 0.7)));
   background: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.7));
 }
+.list-view .properties-for-rent-row .nested-div img {
+    width: 100%;
+}
+
 
 /*.owl-carousel{
     .owl-item img {

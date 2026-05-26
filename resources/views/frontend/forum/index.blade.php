@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section ('title', ('Forum'))
 @section('after-styles')
-{{ Html::style(mix('css/forum.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/forum.css')) }}" media="all">
 @endsection 
 @section('content')
 <div class="contact-page forum-page">
@@ -58,7 +58,7 @@
             <div class="col-md-12">
                 <div class="row">
                     <div class="black-div">
-                        <div class="blue-div">See terms & conditions</div>
+                        <a href="{{ route('frontend.terms') }}"><div class="blue-div">See terms & conditions</div></a>
                     </div><!--black-div-->
                 </div>
             </div><!-- col-md-12 -->

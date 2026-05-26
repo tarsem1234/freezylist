@@ -3,7 +3,7 @@
 @section ('title', ('Vacations'))
 
 @section('after-styles')
-{{ Html::style(mix('css/home.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/home.css')) }}" media="all">
 @endsection 
 
 @section('content') 
@@ -126,7 +126,7 @@
                                     </a>
                                     <div class="col-md-3 col-sm-6 col-xs-12 caption main_single">
                                         <div class="property-details property-higlight">
-                                            <h4><i class="fa fa-usd color-green" aria-hidden="true"></i>{{ $rentProperty->price }}</h4>
+                                            <h4><span class="money">{{ $rentProperty->price }}</span></h4>
                                             <p>{{ findState($rentProperty->state_id) }}</p>
                                             <p><i class="fa fa-square color-black" aria-hidden="true"></i> {{ $rentProperty->architechture->plot_size }}</p>
                                             <h6 class="single_fam"><i class="fa fa-home"></i> {{ config('constant.home_type.'.$rentProperty->architechture->home_type)??"" }}</h6>
@@ -153,7 +153,7 @@
                                     </a>
                                     <div class="col-md-3 col-sm-6 col-xs-12 caption main_single">
                                         <div class="property-details property-higlight">
-                                            <h4><i class="fa fa-usd color-green" aria-hidden="true"></i>{{ $saleProperty->price }}</h4>
+                                            <h4><span class="money">{{ $saleProperty->price }}</span></h4>
                                             <p>{{ findState($saleProperty->state_id) }}</p>
                                             <p><i class="fa fa-square color-black" aria-hidden="true"></i> {{ $saleProperty->architechture->plot_size }}</p>
                                             <h6 class="single_fam"><i class="fa fa-home"></i> {{ config('constant.home_type.'.$saleProperty->architechture->home_type)??"" }}</h6>
@@ -177,10 +177,9 @@
                                     <div class="listing-image-div">
                                         <img src="{{asset("storage/property_images/".$vacationProperty->id.'/'.$vacationProperty->images->first()->image)}}" class="img-responsive image" alt="property_image"/>
                                     </div>
-                                    </a>
                                     <div class="col-md-3 col-sm-6 col-xs-12 caption main_single">
                                         <div class="property-details property-higlight">
-                                            <h4>{{ $vacationProperty->price }}</h4>
+					     <h4><span class="money">{{ $vacationProperty->price }}</span></h4>
                                             <p><b>Resort Name:</b> {{ $vacationProperty->property_name }}</p>
                                             <h6 class="single_fam"><i class="fa fa-bed color-green" aria-hidden="true"></i> <span>{{ config('constant.sleeps.'.$vacationProperty->sleeps) }}</span></h6>
                                             <a href="{{route('frontend.vacationDetails',$vacationProperty->id)}}"><i class="fa fa-eye"></i>View Property</a>

@@ -3,7 +3,7 @@
 @section ('title', trans('labels.backend.access.users.business_management') . ' | ' . trans('labels.backend.access.users.business_deactivated'))
 
 @section('after-styles')
-{{ Html::style("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}
+<link type="text/css" rel="stylesheet" href="{{ asset("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.css") }}" media="all">
 @endsection
 
 @section('page-header')
@@ -37,6 +37,24 @@
                         <th>{{ trans('labels.general.actions') }}</th>
                     </tr>
                 </thead>
+                <tbody>
+                    @foreach($businessUsers as $index=>$user)
+                    <tr>
+                        <td>{{ $index+1 }}</td>
+                        <td>{{ getFullName($user) }}</td>
+                        <td>{{ $user->email }}</td>
+                        <td>{!! $user->confirmed_label !!}</td>
+                        <td>{{$user->roles->count() ?
+                        implode('<br/>', $user->roles->pluck('name')->toArray())
+                            :
+                        trans('labels.general.none')}}</td>
+                        <td>{{ $user->created_at }}</td>
+                        <td>{{ $user->updated_at }}</td>
+                        <td>{!!$user->action_buttons!!}</td>
+                        <!--  -->
+                    </tr>
+                    @endforeach
+                </tbody>
             </table>
         </div><!--table-responsive-->
     </div><!-- /.box-body -->
@@ -44,51 +62,47 @@
 @endsection
 
 @section('after-scripts')
-{{ Html::script("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}
-{{ Html::script("js/backend/plugin/datatables/dataTables-extend.js") }}
+<script src="{{ asset("https://cdn.datatables.net/v/bs/dt-1.10.15/datatables.min.js") }}"></script>
+<script src="{{ asset("js/backend/plugin/datatables/dataTables-extend.js") }}"></script>
 
 <script>
     $(function () {
         var businessDeact = $('#users-table').DataTable({
         dom: 'lfrtip',
                 processing: false,
-                serverSide: true,
+                serverSide: false,
                 autoWidth: false,
-                ajax: {
-                url: '{{ route("admin.access.user.get") }}',
-                        type: 'post',
-                        data: {status: 0, trashed: false, role: 2},
-                        error: function (xhr, err) {
-                        if (err === 'parsererror'){
-//                            location.reload();
-                        }
-                        }
-                },
-                columns: [
-                {"defaultContent": ''},
-                {data: 'company_name', name: 'company_name'},
-                {data: 'email', name: '{{config('access.users_table')}}.email'}
-                ,
-                {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'}
-                ,
-                {data: 'roles', name: '{{config('access.roles_table')}}.name', sortable: false}
-                ,
-                {data: 'created_at', name: '{{config('access.users_table')}}.created_at'}
-                ,
-                {data: 'updated_at', name: '{{config('access.users_table')}}.updated_at'}
-                ,
-                {data: 'actions', name: 'actions', searchable: false, sortable: false
-                }
-                ],
+//                 ajax: {
+//                 url: '{{ route("admin.access.user.get") }}',
+//                         type: 'post',
+//                         data: {status: 0, trashed: false, role: 2},
+//                         error: function (xhr, err) {
+//                         if (err === 'parsererror'){
+// //                            location.reload();
+//                         }
+//                         }
+//                 },
+//                 columns: [
+//                 {"defaultContent": ''},
+//                 {data: 'company_name', name: 'company_name'},
+//                 {data: 'email', name: '{{config('access.users_table')}}.email'}
+//                 ,
+//                 {data: 'confirmed', name: '{{config('access.users_table')}}.confirmed'}
+//                 ,
+//                 {data: 'roles', name: '{{config('access.roles_table')}}.name', sortable: false}
+//                 ,
+//                 {data: 'created_at', name: '{{config('access.users_table')}}.created_at'}
+//                 ,
+//                 {data: 'updated_at', name: '{{config('access.users_table')}}.updated_at'}
+//                 ,
+//                 {data: 'actions', name: 'actions', searchable: false, sortable: false
+//                 }
+//                 ],
         order: [[0, "asc"]],
                 searchDelay: 500
     });
 
-    businessDeact.on('order.dt search.dt', function () {
-    businessDeact.column(0, {search:'applied', order:'applied'}).nodes().each(function (cell, i) {
-    cell.innerHTML = i + 1;
-    });
-    }).draw();
+    
     }
     );
 </script>

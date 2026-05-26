@@ -1,7 +1,7 @@
 @extends('frontend.layouts.app')
 @section ('title', ('Rent'))
 @section('after-styles')
-{{ Html::style(mix('css/property.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/property.css')) }}" media="all">
 @section('content')
 <style>
 </style>
@@ -24,14 +24,14 @@
                     <!--<div class="panel-heading"></div>-->
                     <div class="panel-body">
                         @if(isset($property))
-                        {{ Form::open(['route' => 'frontend.propertyUpdate', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
-                        {{ Form::hidden('property_submit', 'Update') }}
-                        {{ Form::hidden('property_table_id', $property->id) }}
-                        {{ Form::hidden('property_architecture_table_id', $property->architechture->id) }}
+                        {{ html()->form('POST', route('frontend.propertyUpdate'))->class('form-horizontal')->acceptsFiles()->open() }}
+                        {{ html()->hidden('property_submit', 'Update') }}
+                        {{ html()->hidden('property_table_id', $property->id) }}
+                        {{ html()->hidden('property_architecture_table_id', $property->architechture->id) }}
                         @else
-                        {{ Form::open(['route' => 'frontend.rentStore', 'class' => 'form-horizontal','enctype'=>"multipart/form-data"]) }}
+                        {{ html()->form('POST', route('frontend.rentStore'))->class('form-horizontal')->acceptsFiles()->open() }}
                         @endif
-                        {{ Form::hidden('property_type', config('constant.property_type.1')) }}
+                        {{ html()->hidden('property_type', config('constant.property_type.1')) }}
                         <div class="col-md-12">
 			    <div class="row">
 				<input type="hidden" class="form-control" data-rule-required="true" data-rule-minlength="1" data-msg-required="Please enter property name or ID" id="property_id" name="property_id" readonly="readonly" value="{{$property->property_name??'127238'}}" aria-required="true">
@@ -129,13 +129,15 @@
 					<h4>County <span style="color: Red;"> * </span></h4>
 					<select id="county" class="form-control not-allow"name="county" aria-required="true" data-get_counties="{{route('frontend.getCounties')}}"  required>
 					    <option value="" >Select County</option>
-					    <?php if (count($counties) > 0) {
+					    
+					    <?php if (!empty($counties)) {
 						foreach ($counties as $count) {
 						    ?>
 	                                            <option value="{{$count->id}}" <?= (isset($property->county_id) and $property->county_id == $count->id) ? "selected='selected'" : "" ?>>{{$count->county}}</option>
     <?php }
 } ?>
 					</select>
+					
 					@if(count($errors->get('county')) > 0)
 					<span class="text text-danger">{{implode('<br>', $errors->get('county'))}}</span>
 					@endif
@@ -240,8 +242,8 @@
 						    <div class="new-img-area file-upload">
 							<input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" aria-required="true">
 							<div class="file-upload__input">Browse</div>
-							<span class="file_error error">File size is greater than 2MB</span>
-							<span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
+							<span class="file_error error">File size is greater than 2 MB</span>
+							<!--<span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>-->
 						    </div>
 						</div>
 						@else
@@ -252,8 +254,8 @@
 						    <div class="new-img-area file-upload">
 							<input class="files form-control more-option" id="upload_photo0" name="images[0]" data-value="0" type="file" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true">
 							<div class="file-upload__input">Browse</div>  
-							<span class="file_error error">File size is greater than 2MB</span>
-							<span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
+							<span class="file_error error">File size is greater than  2 MB</span>
+							<!--<span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>-->
 						    </div>
 						</div>
 						@endif
@@ -597,7 +599,7 @@
 
 			<!--------------------------------->
 
-			{{ Form::close() }}
+			{{ html()->form()->close() }}
 		    </div><!-- panel body -->
 		</div><!-- panel -->
 	    </div><!-- panel-default -->
@@ -608,21 +610,21 @@
 @endsection
 <script type="javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 @section('after-scripts')
-<script src="https://maps.googleapis.com/maps/api/js?key=<?= env('GOOGLE_MAP_API_KEY') ?>&libraries=places" type="text/javascript"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?= config('settings.google_map_api_key') ?>&libraries=places" type="text/javascript"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.9.1/underscore-min.js" type="text/javascript"></script>
 <script id="more_image" type="text/html">
     <div class="new-img-area file-upload">
         <input class="files form-control more-option" id="upload_photo<%=copynum%>" name="images[<%=copynum%>]" type="file" data-value="<%=copynum%>" data-rule-required="true" data-msg-required="Please select the file for upload" aria-required="true" id="upload_photo">
         <div class="file-upload__input">Browse</div>
         <span class="delete-image">&#10005</span>
-        <span class="file_error error">File size is greater than 1MB</span>
-        <span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>
+        <span class="file_error error">File size is greater than 2 MB</span>
+        <!--<span class="dimension_error error">Height must be in between 315 and 1024 & Width must be in between 600 and 1024</span>-->
     </div>
 </script>
 <script>
 var imagesLimit = parseInt("{{config('constant.image_count')}}");
 </script>
-{{ Html::script('js/property.js') }}
+<script src="{{ asset('js/property.js') }}"></script>
 <style>
     img.testtmp {
         display: none;
@@ -777,6 +779,6 @@ var imagesLimit = parseInt("{{config('constant.image_count')}}");
     });
 </script>
 @if (config('access.captcha.registration'))
-{!! Captcha::script() !!}
+{!! NoCaptcha::renderJs('recaptchaCallback') !!}
 @endif
 @endsection

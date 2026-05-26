@@ -10,35 +10,45 @@ use Illuminate\Validation\Rule;
  */
 class StoreUserRequest extends Request
 {
-
     /**
      * Determine if the user is authorized to make this request.
-     *
-     * @return bool
      */
-    public function authorize()
+    public function authorize(): bool
     {
         return access()->hasRole(1);
     }
 
     /**
      * Get the validation rules that apply to the request.
-     *
-     * @return array
      */
-    public function rules()
+    public function rules(): array
     {
         if ($this->submit == 'Create') {
             return [
                 'email' => ['required', 'email', 'max:191', Rule::unique('users')],
-                'password' => 'required|min:6|confirmed',
+                'password' => [
+                    'required',
+                    'min:6',
+                    'confirmed',
+                ],
             ];
         }
+
         return [
-            'first_name' => 'required|max:191',
-            'last_name' => 'required|max:191',
+            'first_name' => [
+                'required',
+                'max:191',
+            ],
+            'last_name' => [
+                'required',
+                'max:191',
+            ],
             'email' => ['required', 'email', 'max:191', Rule::unique('users')],
-            'password' => 'required|min:6|confirmed',
+            'password' => [
+                'required',
+                'min:6',
+                'confirmed',
+            ],
         ];
     }
 }

@@ -34,9 +34,9 @@
                                 <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                             </a>
                             <ul id="submenu-Listing" class="collapse">
-                                <li><a href="{{route('frontend.property.rentsList')}}"><i class="fa fa-angle-double-right"></i> Rent</a></li>
-                                <li><a href="{{route('frontend.property.salesList')}}"><i class="fa fa-angle-double-right"></i> Sale</a></li>
-                                <li><a href="{{route('frontend.property.vacationsList')}}"><i class="fa fa-angle-double-right"></i>Vacational</a></li>
+                                <li><a href="{{route('frontend.property.salesList')}}"><i class="fa fa-angle-double-right"></i> For Sale</a></li>
+                                <li><a href="{{route('frontend.property.rentsList')}}"><i class="fa fa-angle-double-right"></i> For Rent</a></li>
+                                <li><a href="{{route('frontend.property.vacationsList')}}"><i class="fa fa-angle-double-right"></i>Timeshares/VRBO</a></li>
                             </ul>
                         </li>
                         <?php if(in_array(config('constant.inverse_user_type.User'), array_column(Auth::user()->roles->toArray(), 'sort')) ||
@@ -67,8 +67,8 @@
                                 <span class="div-message">{{unreadMessagesCount()}}</span>
                             </a>
                             <ul id="submenu-Messages" class="collapse" class="dropdown-content">
-                                <li><a href="{{route('frontend.messages.index')}}"><i class="fa fa-angle-double-right"></i> Inbox</a></li>
-                                <li><a href="{{route('frontend.messages.new')}}"><i class="fa fa-angle-double-right"></i> Compose New</a></li>
+                                <li><a href="{{route('frontend.messages.index')}}"><i class="fa fa-angle-double-right"></i>Inbox</a></li>
+                                <li><a href="{{route('frontend.messages.new')}}"><i class="fa fa-angle-double-right"></i>Compose Message</a></li>
                             </ul>
                         </li>
 
@@ -81,8 +81,8 @@
                                 <span class="div-offer">{{$offers['total']}}</span>
                             </a>
                             <ul id="submenu-Offer" class="collapse small-div">
-                                <li><a href="{{route('frontend.recieved.offers')}}"><i class="fa fa-angle-double-right"></i> Received <span class="div-listing pull-right">{{$offers['received']}}</span></a></li>
-                                <li><a href="{{route('frontend.sent.offers')}}"><i class="fa fa-angle-double-right"></i> Send <span class="div-listing pull-right">{{$offers['sent']}}</span></a></li>
+                                <li><a href="{{route('frontend.recieved.offers')}}"><i class="fa fa-angle-double-right"></i>Received <span class="div-listing pull-right">{{$offers['received']}}</span></a></li>
+                                <li><a href="{{route('frontend.sent.offers')}}"><i class="fa fa-angle-double-right"></i>Sent Offers <span class="div-listing pull-right">{{$offers['sent']}}</span></a></li>
                             </ul>
                         </li>
 
@@ -105,8 +105,8 @@
                                 <span class="arrow-dashboard"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
                             </a>
                             <ul  class="collapse">
-                                <li><a href="{{route('frontend.receivedDocuments')}}"><i class="fa fa-angle-double-right"></i> Received</a></li>
-                                <li><a href="{{route('frontend.sentDocuments')}}"><i class="fa fa-angle-double-right"></i> Send</a></li>
+                                <li><a href="{{route('frontend.receivedDocuments')}}"><i class="fa fa-angle-double-right"></i>Received Offers</a></li>
+                                <li><a href="{{route('frontend.sentDocuments')}}"><i class="fa fa-angle-double-right"></i>Sent Offers</a></li>
                             </ul> 
                         </li>
                         @endif

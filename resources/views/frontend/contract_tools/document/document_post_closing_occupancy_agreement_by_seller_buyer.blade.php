@@ -1,7 +1,7 @@
 @extends ('frontend.layouts.app')
 @section ('title', ('Post Closing Occupancy Agreement'))
 @section('after-styles')
-{{ Html::style(mix('css/contract-tools-buyer.css')) }}
+<link type="text/css" rel="stylesheet" href="{{ asset(mix('css/contract-tools-buyer.css')) }}" media="all">
 @endsection
 @section('content')
 <div class="container purchase-sale-agreement-review contract-tools-seller-common">
@@ -14,7 +14,7 @@
                     $buyersArray = [];
                     $sellersArray = [];
                     foreach ($sellerQuestionnaire->saleOffer->signatures as $sign) {
-                        if (in_array($sign['type'], array(1, 3))) {
+                        if (in_array($sign['type'], [1, 3])) {
                             $buyersArray[] = $sign['fullname'];
                         } else {
                             $sellersArray[] = $sign['fullname'];

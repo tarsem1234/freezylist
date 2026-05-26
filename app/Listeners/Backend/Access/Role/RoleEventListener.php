@@ -2,6 +2,8 @@
 
 namespace App\Listeners\Backend\Access\Role;
 
+use Illuminate\Events\Dispatcher;
+
 /**
  * Class RoleEventListener.
  */
@@ -12,9 +14,6 @@ class RoleEventListener
      */
     private $history_slug = 'Role';
 
-    /**
-     * @param $event
-     */
     public function onCreated($event)
     {
         history()->withType($this->history_slug)
@@ -25,9 +24,6 @@ class RoleEventListener
             ->log();
     }
 
-    /**
-     * @param $event
-     */
     public function onUpdated($event)
     {
         history()->withType($this->history_slug)
@@ -38,9 +34,6 @@ class RoleEventListener
             ->log();
     }
 
-    /**
-     * @param $event
-     */
     public function onDeleted($event)
     {
         history()->withType($this->history_slug)
@@ -53,10 +46,8 @@ class RoleEventListener
 
     /**
      * Register the listeners for the subscriber.
-     *
-     * @param \Illuminate\Events\Dispatcher $events
      */
-    public function subscribe($events)
+    public function subscribe(Dispatcher $events)
     {
         $events->listen(
             \App\Events\Backend\Access\Role\RoleCreated::class,

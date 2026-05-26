@@ -2,22 +2,24 @@
 
 namespace App\Http\Controllers\Backend;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Backend\StoreXmlFeedRequest;
+use App\Http\Requests\Backend\UpdateXmlFeedRequest;
 use App\Models\XmlfeedUser;
-use Hash;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\View\View;
 
 class XmlFeedController extends Controller
 {
-
-    public function index()
+    public function index(): View
     {
         $xmlUsers = XmlfeedUser::latest()->get();
 
         return view('backend.xml_feed.index', ['xmlUsers' => $xmlUsers]);
     }
 
-    public function create()
+    public function create(): View
     {
         return view('backend.xml_feed.create');
     }
@@ -34,18 +36,13 @@ class XmlFeedController extends Controller
         return redirect()->back()->withFlashDanger('Something went wrong.');
     }
 
-    public function store(Request $request, $id=null)
+    public function store(StoreXmlFeedRequest $request, $id = null): RedirectResponse
     {
-        $this->validate($request,
-            [
-            'username' => 'required|unique:xmlfeed_users|max:191',
-            'password' => 'required|max:191',
-        ]);
         $data = $request->all();
         unset($data['_token']);
         $data['password'] = Hash::make($data['password']);
-//        $user->username = $request->username;
-//        $user->password = bcrypt($request->password);
+        //        $user->username = $request->username;
+        //        $user->password = bcrypt($request->password);
 
         if (XmlfeedUser::create($data)) {
 
@@ -55,27 +52,24 @@ class XmlFeedController extends Controller
         return redirect()->back()->withFlashDanger('Something went wrong.');
     }
 
-    public function update(Request $request)
+    public function update(UpdateXmlFeedRequest $request): RedirectResponse
     {
-        if($request->xml_user_id){
-            $this->validate($request,
-                [
-                'username' => 'required|max:191',
-                'password' => 'required|max:191',
-            ]);
+        if ($request->xml_user_id) {
             $xmlUserId = decrypt($request->xml_user_id);
-            $data=[
-                'username'=> $request->username,
-                'password'=> $request->password,
+            $data = [
+                'username' => $request->username,
+                'password' => $request->password,
             ];
-            if(XmlfeedUser::where('id',$xmlUserId)->update($data)){
-                
+            if (XmlfeedUser::where('id', $xmlUserId)->update($data)) {
+
                 return redirect()->route('admin.xmlFeedIndex')->withFlashSuccess('Xml Feed User Updated.');
             }
         }
+
         return redirect()->back()->withFlashDanger('Something went wrong.');
     }
-    public function activation($id)
+
+    public function activation($id): RedirectResponse
     {
         if ($id) {
             $xmlUser = XmlfeedUser::find(decrypt($id));
@@ -84,13 +78,14 @@ class XmlFeedController extends Controller
             } elseif ($xmlUser && $xmlUser->status == 0) {
                 XmlfeedUser::where('id', $xmlUser->id)->Update(['status' => 1]);
             }
+
             return redirect()->route('admin.xmlFeedIndex')->withFlashSuccess('Xml Feed User Updated.');
         }
 
         return redirect()->back()->withFlashDanger('Something went wrong.');
     }
 
-    public function delete($id)
+    public function delete($id): RedirectResponse
     {
         if ($id) {
             if (XmlfeedUser::find($id)) {

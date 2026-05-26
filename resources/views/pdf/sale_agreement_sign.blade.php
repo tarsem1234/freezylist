@@ -286,7 +286,7 @@
                             $buyersArray = [];
                             $sellersArray = [];
                             foreach ($offer->signatures as $sign) {
-                                if(in_array($sign['type'],array(1,3))){
+                                if(in_array($sign['type'],[1,3])){
                                     $buyersArray[] = $sign['fullname'];
                                 }
                                 else{
@@ -305,7 +305,7 @@
                         </div>
                         <div class="para-text row">  
                             <form>
-                                  @if($offer->propertyConditional)
+                                  @if($offer->signatures->isNotEmpty())
                                 <div class="form-group">
                                     <div class="col-md-12">
                                         <h5  class="first-child">(a) BUYER NAME(s): </h5>

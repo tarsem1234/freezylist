@@ -1,18 +1,20 @@
 <?php
 
-use Tests\BrowserKitTestCase;
+namespace Tests\Backend\History;
+
 use App\Models\Access\User\User;
+use Tests\BrowserKitTestCase;
 
 /**
  * Class HistoryRenderEntityTest.
  */
 class HistoryRenderEntityTest extends BrowserKitTestCase
 {
-    public function testViewOnlyHasHistoryOfEntity()
+    public function testViewOnlyHasHistoryOfEntity(): void
     {
         $this->actingAs($this->admin);
 
-        $test_user = factory(User::class)->create();
+        $test_user = User::factory()->create();
 
         history()
             ->withType('User')
@@ -63,11 +65,11 @@ class HistoryRenderEntityTest extends BrowserKitTestCase
             ->log();
 
         $this->visit('/admin/access/user/'.$this->user->id)
-             ->see('<strong>'.$this->admin->name.'</strong> created user '.$this->user->name)
-             ->see('<strong>'.$this->admin->name.'</strong> updated user '.$this->user->name)
-             ->see('<strong>'.$this->admin->name.'</strong> deleted user '.$this->user->name)
-             ->dontSee('<strong>'.$this->admin->name.'</strong> created user '.$test_user->name)
-             ->dontSee('<strong>'.$this->admin->name.'</strong> updated user '.$test_user->name)
-             ->dontSee('<strong>'.$this->admin->name.'</strong> deleted user '.$test_user->name);
+            ->see('<strong>'.$this->admin->name.'</strong> created user '.$this->user->name)
+            ->see('<strong>'.$this->admin->name.'</strong> updated user '.$this->user->name)
+            ->see('<strong>'.$this->admin->name.'</strong> deleted user '.$this->user->name)
+            ->dontSee('<strong>'.$this->admin->name.'</strong> created user '.$test_user->name)
+            ->dontSee('<strong>'.$this->admin->name.'</strong> updated user '.$test_user->name)
+            ->dontSee('<strong>'.$this->admin->name.'</strong> deleted user '.$test_user->name);
     }
 }
